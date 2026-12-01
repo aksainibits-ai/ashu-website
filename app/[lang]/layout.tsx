@@ -20,5 +20,5 @@ export default async function LocaleLayout({children,params}:{children:React.Rea
   {"@type":"Person","@id":siteUrl+"/#advocate","name":profile.name,"alternateName":"अधिवक्ता आशुतोष सैनी","jobTitle":"Advocate","url":siteUrl,"email":profile.email,"telephone":profile.phone,"address":{"@type":"PostalAddress","addressLocality":"Rohini","addressRegion":"Delhi","addressCountry":"IN"},"knowsAbout":["Indian law","Civil litigation","Criminal litigation","Constitutional law","Legal research"]},
   {"@type":"WebSite","@id":siteUrl+"/#website","name":"Advocate Ashutosh Saini","url":siteUrl,"inLanguage":["en-IN","hi-IN"],"about":{"@id":siteUrl+"/#advocate"}}
  ]};
- return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/><ServiceWorker/><Shell lang={lang as Lang} chatbotEnabled={process.env.ENABLE_CHATBOT==="true"}>{children}</Shell></>;
+ return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/><ServiceWorker/><Shell lang={lang as Lang} chatbotEnabled={process.env.ENABLE_CHATBOT==="true"} contactCaptureEnabled={process.env.ENABLE_CONTACT_CAPTURE==="true"}>{children}</Shell></>;
 }
