@@ -1,5 +1,8 @@
+import { localizedPageMetadata } from "@/lib/seo";
 import {Lang,copy,profile} from "@/lib/content";
 import {PageTitle} from "@/components/Site";
+
+export async function generateMetadata({params}:{params:Promise<{lang:Lang}>}){const {lang}=await params;return localizedPageMetadata(lang,"privacy");}
 
 export default async function Privacy({params}:{params:Promise<{lang:Lang}>}) {
  const {lang}=await params;

@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {ArrowUpRight,BookOpen,BriefcaseBusiness,Building2,FileCheck2,Landmark,MessageCircle,Scale,ShieldCheck,Gavel,FileText,Home as HomeIcon,ClipboardCheck,CalendarDays} from "lucide-react";
 import {copy,Lang,practiceAreas,practiceAreasHindi,profile} from "@/lib/content";
+export async function generateMetadata({params}:{params:Promise<{lang:Lang}>}):Promise<Metadata>{
+ const {lang}=await params;const hi=lang==="hi";const base=(process.env.NEXT_PUBLIC_SITE_URL||"https://ashu-website-two.vercel.app").replace(/\/$/,"");
+ const title=hi?"अधिवक्ता आशुतोष सैनी | दिल्ली में व्यावसायिक परिचय":"Advocate Ashutosh Saini | Professional Profile, Delhi";
+ const description=hi?"अधिवक्ता आशुतोष सैनी का व्यावसायिक परिचय और सामान्य कानूनी जानकारी।":"Professional profile of Advocate Ashutosh Saini and general legal information from Delhi.";
+ return {title,description,alternates:{canonical:`${base}/${lang}`,languages:{en:`${base}/en`,hi:`${base}/hi`}},openGraph:{title,description,url:`${base}/${lang}`,type:"website",locale:hi?"hi_IN":"en_IN"}};
+}
+
 export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
  const {lang}=await params;
  if(lang!=="en"&&lang!=="hi")notFound();

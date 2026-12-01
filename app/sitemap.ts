@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
-const staticPages = ["", "about", "experience", "qualifications", "practice-areas", "courts", "blog", "contact", "disclaimer", "privacy", "faqs"];
+const staticPages = ["", "about", "experience", "qualifications", "practice-areas", "courts", "blog", "legal-guide", "appointments", "contact", "disclaimer", "privacy", "faqs"];
 function siteBase() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://ashu-website-two.vercel.app").replace(/\/$/, "");
 }
