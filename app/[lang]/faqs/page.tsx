@@ -1,3 +1,17 @@
-import {Lang,copy} from "@/lib/content";import {PageTitle} from "@/components/Site";
-const qs=[ ["Does this website provide legal advice?","No. It provides general legal information and a professional profile. It does not advise on an individual matter."],["Does sending an email create an advocate-client relationship?","No. An advocate-client relationship is not created merely by visiting this website or sending an unsolicited email."],["Can I send case documents here?","No. Do not send confidential, privileged or sensitive documents through this public website."],["Are the blog articles legal advice?","No. They are educational material. Check current primary sources and obtain advice for your specific facts."],["Where is the office?","The public location is Rohini, Delhi. A full address and map pin will be added only after verification."] ];
-export default async function FAQs({params}:{params:Promise<{lang:Lang}>}){const {lang}=await params;return <section className="container section"><PageTitle eyebrow={copy[lang].faqs} title={lang==="en"?"Frequently asked questions":"अक्सर पूछे जाने वाले प्रश्न"}/><div className="space-y-4">{qs.map(([q,a])=><details className="panel p-6" key={q}><summary className="serif text-xl cursor-pointer">{q}</summary><p className="muted leading-7 mt-4">{a}</p></details>)}</div></section>}
+import { Lang, copy } from "@/lib/content";
+import { PageTitle } from "@/components/Site";
+import FAQs from "@/components/FAQs";
+
+export default async function FAQsPage({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
+  return (
+    <section className="container section">
+      <PageTitle
+        eyebrow={copy[lang].faqs}
+        title={lang === "en" ? "Frequently asked questions" : "अक्सर पूछे जाने वाले प्रश्न"}
+        desc={lang === "en" ? "Clear answers about the website, privacy, appointments and official legal information sources." : "वेबसाइट, गोपनीयता, अपॉइंटमेंट और आधिकारिक कानूनी स्रोतों के बारे में स्पष्ट उत्तर।"}
+      />
+      <div className="mx-auto max-w-4xl"><FAQs lang={lang} /></div>
+    </section>
+  );
+}
