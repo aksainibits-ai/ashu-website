@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {Bot,ChevronDown,ExternalLink,Mail,MessageCircle,Phone,Send} from "lucide-react";
+import {Bot,ChevronDown,ExternalLink,Mail,MessageCircle,Phone,Send,Trash2} from "lucide-react";
 import {profile} from "@/lib/content";
 type Source={label:string;url:string};
 type Message={role:"user"|"assistant";text:string;sources?:Source[];mode?:"ai"|"faq"};
@@ -14,7 +14,7 @@ export default function LegalChatbot({lang,enabled}:{lang:"en"|"hi";enabled:bool
  function quickContact(){setShowContact(true);if(!open)setOpen(true);}
  return <div className="fixed bottom-5 right-5 z-50">
   {open&&<section className="ai-panel panel mb-3 flex h-[min(76vh,620px)] w-[min(93vw,405px)] flex-col overflow-hidden shadow-2xl" aria-label={en?"Ashu AI assistant":"आशु AI सहायक"}>
-   <header className="ai-header flex items-center justify-between border-b border-white/10 p-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-gold/10 gold"><Bot size={21}/></span><div><strong className="serif">{en?"Ashu AI":"आशु AI"}</strong><p className="muted text-[11px]">{en?"Website & legal information assistant":"वेबसाइट एवं कानूनी जानकारी सहायक"}</p></div></div><button className="muted p-2" onClick={()=>setOpen(false)} aria-label={en?"Close assistant":"सहायक बंद करें"}><ChevronDown/></button></header>
+   <header className="ai-header flex items-center justify-between border-b border-white/10 p-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-gold/10 gold"><Bot size={21}/></span><div><strong className="serif">{en?"Ashu AI":"आशु AI"}</strong><p className="muted text-[11px]">{en?"Website & legal information assistant":"वेबसाइट एवं कानूनी जानकारी सहायक"}</p></div></div><div className="flex items-center gap-1"><button type="button" className="muted rounded-lg px-2 py-1 text-[11px] hover:bg-white/10" onClick={()=>{setMessages([]);setInput("");setShowContact(false);}} aria-label={en?"Clear this chat":"यह चैट साफ़ करें"}><span className="inline-flex items-center gap-1"><Trash2 size={13}/>{en?"Clear":"साफ़ करें"}</span></button><button type="button" className="muted p-2" onClick={()=>setOpen(false)} aria-label={en?"Close assistant":"सहायक बंद करें"}><ChevronDown/></button></div></header>
    <div className="flex-1 space-y-3 overflow-y-auto p-4" role="log" aria-live="polite">
     <div className="assistant-bubble mr-5 rounded-2xl rounded-tl-sm p-3 text-sm leading-6">{en?"Hello! Welcome to the website of Advocate Ashutosh Saini. I can help you explore the website and find general legal information. What would you like to do?":"नमस्ते! अधिवक्ता आशुतोष सैनी की वेबसाइट पर आपका स्वागत है। मैं वेबसाइट और सामान्य कानूनी जानकारी खोजने में सहायता कर सकता हूँ। आप क्या देखना चाहेंगे?"}</div>
     <p className="muted text-[10px] leading-5">{en?"Automated information assistant · AI replies are enabled only when configured; otherwise it uses a curated FAQ library. General information only. Do not share names, contact details, case facts, identity numbers, documents or confidential information.":"स्वचालित जानकारी सहायक · AI उत्तर केवल कॉन्फ़िगरेशन होने पर उपलब्ध हैं; अन्यथा संपादित FAQ संग्रह उपयोग होता है। केवल सामान्य जानकारी। नाम, संपर्क विवरण, मामले के तथ्य, पहचान संख्या, दस्तावेज़ या गोपनीय जानकारी साझा न करें।"}</p>
