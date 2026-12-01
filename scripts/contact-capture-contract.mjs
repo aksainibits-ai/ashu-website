@@ -9,11 +9,13 @@ const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
 
 assert.match(component, /ashu-website-disclaimer-accepted-v1/);
 assert.match(component, /7 \* 24 \* 60 \* 60 \* 1000/);
+assert.match(component, /setOpen\(true\)/);
 assert.match(component, /channel === "whatsapp"/);
 assert.match(component, /channel === "email"/);
 assert.match(component, /consent/);
 assert.match(component, /\/api\/contact-request/);
 assert.match(component, /No marketing messages/);
+assert.match(component, /honeypot/);
 assert.match(route, /ENABLE_CONTACT_CAPTURE !== "true"/);
 assert.match(route, /consume_rate_limit/);
 assert.match(route, /p_limit: 3/);
