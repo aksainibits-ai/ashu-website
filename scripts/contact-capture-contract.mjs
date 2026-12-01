@@ -7,6 +7,7 @@ const site = readFileSync("components/Site.tsx", "utf8");
 const css = readFileSync("app/globals.css", "utf8");
 const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
 const admin = readFileSync("components/AdminDashboard.tsx", "utf8");
+const layout = readFileSync("app/[lang]/layout.tsx", "utf8");
 
 assert.match(component, /ashu-website-disclaimer-accepted-v1/);
 assert.match(component, /7 \* 24 \* 60 \* 60 \* 1000/);
@@ -24,7 +25,8 @@ assert.match(route, /consent !== true/);
 assert.match(route, /retentionUntil/);
 assert.match(route, /Preferred channel/);
 assert.match(site, /SmartEnquiryPrompt/);
-assert.match(site, /ENABLE_CONTACT_CAPTURE/);
+assert.match(site, /contactCaptureEnabled/);
+assert.match(layout, /ENABLE_CONTACT_CAPTURE==="true"/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /smart-enquiry-card/);
 assert.match(privacy, /contact prompt/);
