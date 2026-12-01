@@ -37,6 +37,9 @@ jobs:
       - name: Verify Ashu AI safety contract
         run: npm run test:ai-contract
 
+      - name: Verify smart enquiry capture contract
+        run: npm run test:contact-capture
+
       - name: Build the production application
         run: npm run build
         env:
@@ -46,6 +49,7 @@ jobs:
           SUPABASE_SECRET_KEY: sb_secret_build_placeholder
           CRON_SECRET: build-only-placeholder
           ENABLE_CONTACT_SUBMISSIONS: "false"
+          ENABLE_CONTACT_CAPTURE: "false"
           ENABLE_CHATBOT: "false"
 
       - name: Verify routes, metadata, sitemap, robots and security headers

@@ -21,3 +21,24 @@
 body.light{--bg:#f5f2eb;--panel:#fff;--text:#172033;--muted:#596273;color:var(--text);background:var(--bg);color-scheme:light}body.light .site-header{background:rgba(250,248,242,.9);border-color:rgba(20,30,45,.1)}body.light .hero-shell{background:radial-gradient(ellipse at 76% 45%,rgba(157,121,64,.12),transparent 38%),linear-gradient(115deg,#f7f4ed 0%,#eee8dc 55%,#f8f5ee 100%)}body.light .hero-grid{background-image:linear-gradient(rgba(20,30,45,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,30,45,.045) 1px,transparent 1px)}body.light .hero-art-card,body.light .ai-panel{background:linear-gradient(145deg,#fff,#f3efe6);color:#172033}body.light .hero-art-card .muted,body.light .ai-panel .muted{color:#596273}body.light .assistant-bubble{color:#253047;background:#f5f0e6}body.light .field{background:#fff;color:#172033;border-color:#cbd1dc}body.light .floating-note{background:rgba(255,255,255,.95);color:#172033}body.light .site-footer{background:#ebe6dc}body.light .about-mark{background:radial-gradient(circle at center,rgba(200,169,107,.2),transparent 55%),linear-gradient(145deg,#f3efe6,#fff)}body.light .principle-card,body.light .area-card,body.light .resource-card{background:rgba(255,255,255,.68)}
 @media(max-width:640px){.section{padding:66px 0}.hero-shell .container{min-height:unset;padding-top:78px;padding-bottom:90px}.hero-art-card{padding:22px}.legal-emblem{height:220px;width:220px}.legal-emblem svg{height:180px;width:180px}.floating-note{left:-4px;bottom:-35px}.whatsapp-float{bottom:16px;left:14px;padding:11px 13px}.ai-launcher{padding:8px 12px}.ai-launcher-icon{height:34px;width:34px}.contact-banner{padding:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.smart-enquiry-wrap{position:fixed;z-index:45;left:50%;bottom:5.4rem;transform:translateX(-50%);width:min(420px,calc(100vw - 28px));pointer-events:none}
+.smart-enquiry-card{position:relative;max-height:min(72vh,560px);overflow-y:auto;padding:20px;background:linear-gradient(145deg,#142136,#0a1220);border-color:rgba(200,169,107,.42);box-shadow:0 24px 80px rgba(0,0,0,.52);pointer-events:auto;animation:smart-enquiry-in .42s cubic-bezier(.2,.7,.2,1) both}
+.smart-enquiry-close{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#c9cdd5;background:rgba(255,255,255,.06)}
+.smart-enquiry-close:hover{background:rgba(255,255,255,.13);color:#fff}
+.smart-enquiry-channel{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:1px solid rgba(200,169,107,.25);border-radius:11px;color:#d5d9e0;font-size:12px;background:rgba(255,255,255,.025)}
+.smart-enquiry-channel.selected{border-color:var(--gold);background:rgba(200,169,107,.14);color:#f1dcae}
+.smart-enquiry-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 15px;border-radius:999px;background:linear-gradient(135deg,#e5c98e,#b89150);color:#17130d;font-size:13px;font-weight:700}
+.smart-enquiry-submit:disabled{opacity:.45;cursor:not-allowed}
+.smart-enquiry-honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.smart-enquiry-success{text-align:center;padding:14px 4px 4px}
+@keyframes smart-enquiry-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px){.smart-enquiry-wrap{bottom:5rem;width:calc(100vw - 24px)}.smart-enquiry-card{padding:17px;max-height:70vh}}
+@media(prefers-reduced-motion:reduce){.smart-enquiry-card{animation:none}}
+
+
+.smart-enquiry-cta-row{display:flex;align-items:center;gap:5px;justify-content:center;pointer-events:auto;animation:smart-enquiry-in .45s ease both}
+.smart-enquiry-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:linear-gradient(135deg,#e5c98e,#b89150);color:#17130d;font-size:12px;font-weight:700;box-shadow:0 10px 32px rgba(0,0,0,.28);transition:transform .2s,filter .2s}
+.smart-enquiry-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.smart-enquiry-cta-dismiss{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(200,169,107,.3);border-radius:50%;background:#101827;color:#e8d5ad}

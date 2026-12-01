@@ -219,10 +219,12 @@ export default function AdminDashboard({ role }: { role: "owner" | "advocate" | 
         <div className="flex flex-wrap justify-between gap-2">
           <strong>{item.name}</strong><span className="muted text-xs">{new Date(item.created_at).toLocaleString()}</span>
         </div>
-        <p className="text-sm">{item.phone} {item.email ? `· ${item.email}` : ""}</p>
+        <p className="text-sm">{item.phone && item.phone !== "Not provided" ? item.phone : "No phone number supplied"} {item.email ? `· ${item.email}` : ""}</p>
         <div className="flex flex-wrap gap-2">
-          <a className="btn btn-outline" href={`https://wa.me/${item.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello " + item.name + ", thank you for your general enquiry. We are following up on your message.")}`} target="_blank" rel="noopener noreferrer">WhatsApp follow-up</a>
-          <a className="btn btn-outline" href={`tel:${item.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
+          {item.phone && item.phone !== "Not provided" && <>
+            <a className="btn btn-outline" href={`https://wa.me/${item.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello " + item.name + ", thank you for your general enquiry. We are following up on your message.")}`} target="_blank" rel="noopener noreferrer">WhatsApp follow-up</a>
+            <a className="btn btn-outline" href={`tel:${item.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
+          </>}
           {item.email && <a className="btn btn-outline" href={`mailto:${item.email}?subject=${encodeURIComponent("Follow-up to your general enquiry")}`}>Email</a>}
         </div>
         <p className="muted text-sm">{item.category || "General"} · {item.message}</p>
