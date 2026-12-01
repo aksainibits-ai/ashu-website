@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:3000";
-const server = spawn("npm", ["run", "start", "--", "--hostname", "127.0.0.1", "--port", "3000"], { stdio: "ignore", env: process.env });
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3000"], { stdio: "ignore", env: process.env });
 const failures = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function request(path) { return fetch(new URL(path, base), { redirect: "manual" }); }
@@ -21,11 +21,15 @@ try {
     if (!/<title>[^<]+<\/title>/i.test(html)) failures.push(path + ": missing title");
     if (!/<meta name="description" content="[^"]+"/i.test(html)) failures.push(path + ": missing meta description");
     if (!/<link rel="canonical" href="[^"]+"/i.test(html)) failures.push(path + ": missing canonical URL");
-    if (!/<link rel="alternate" hrefLang="en" href="[^"]+"/i.test(html) || !/<link rel="alternate" hrefLang="hi" href="[^"]+"/i.test(html)) failures.push(path + ": missing bilingual hreflang alternates");
+    if (!/<link rel="alternate" href[Ll]ang="en" href="[^"]+"/i.test(html) || !/<link rel="alternate" href[Ll]ang="hi" href="[^"]+"/i.test(html)) failures.push(path + ": missing bilingual hreflang alternates");
+    if (path.includes("/appointments") && (!html.includes("Request an appointment") && !html.includes("अपॉइंटमेंट का अनुरोध करें"))) failures.push(path + ": appointment request form is not rendered");
+    if (path.includes("/appointments") && !html.toLowerCase().includes("pending")) failures.push(path + ": pending-until-office-confirmation notice is missing");
     for (const header of ["x-content-type-options", "x-frame-options", "referrer-policy", "strict-transport-security", "x-permitted-cross-domain-policies"]) {
       if (!response.headers.get(header)) failures.push(path + ": missing " + header + " header");
     }
   }
+  const rejectedAppointment = await fetch(new URL("/api/appointments", base), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({}) });
+  if (rejectedAppointment.status !== 403) failures.push("appointment API should reject requests without a valid same-origin header (expected 403, got " + rejectedAppointment.status + ")");
   const sitemapResponse = await request("/sitemap.xml");
   if (!sitemapResponse.ok) failures.push("/sitemap.xml: HTTP " + sitemapResponse.status);
   else {
