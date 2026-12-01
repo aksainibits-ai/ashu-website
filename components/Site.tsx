@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useState} from "react";
-import {Menu, X, Moon, Sun, MessageCircle} from "lucide-react";
+import {Menu, X, Moon, Sun} from "lucide-react";
 import {copy,navKeys,Lang,profile} from "@/lib/content";
 import LegalChatbot from "@/components/LegalChatbot";
 
@@ -43,7 +43,7 @@ function FirstVisitDisclaimer({lang}:{lang:Lang}){
 
 function WhatsAppFloat(){
  return <a href={`https://wa.me/${profile.phone.replace(/[^0-9]/g,"")}`} target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp" className="whatsapp-float fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-semibold text-white shadow-xl hover:brightness-110">
-  <MessageCircle size={21}/><span className="text-sm">WhatsApp</span>
+  <svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16.04 3.2A12.65 12.65 0 0 0 5.15 22.28L3.4 28.7l6.57-1.72A12.7 12.7 0 1 0 16.04 3.2Zm0 22.98c-1.96 0-3.88-.52-5.56-1.52l-.4-.24-3.9 1.02 1.04-3.8-.26-.4a10.3 10.3 0 1 1 9.08 4.94Zm5.65-7.72c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.33.52 1.79.66.75.24 1.44.21 1.98.13.6-.09 1.84-.75 2.1-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg><span className="text-sm">WhatsApp</span>
  </a>
 }
 

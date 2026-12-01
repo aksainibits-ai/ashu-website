@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test:seo": "node scripts/seo-smoke.mjs"
+    "test:seo": "node scripts/seo-smoke.mjs",
+    "test:ai-contract": "node scripts/ashu-ai-contract.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
