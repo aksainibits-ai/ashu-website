@@ -37,6 +37,9 @@ jobs:
       - name: Verify Ashu AI safety contract
         run: npm run test:ai-contract
 
+      - name: Verify smart enquiry capture contract
+        run: npm run test:contact-capture
+
       - name: Build the production application
         run: npm run build
         env:
