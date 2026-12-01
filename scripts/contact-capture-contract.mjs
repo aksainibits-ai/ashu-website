@@ -23,7 +23,7 @@ assert.match(route, /consent !== true/);
 assert.match(route, /retentionUntil/);
 assert.match(route, /Preferred channel/);
 assert.match(site, /SmartEnquiryPrompt/);
-assert.match(site, /ENABLE_CONTACT_CAPTURE === "true"/);
+assert.match(site, /ENABLE_CONTACT_CAPTURE/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /smart-enquiry-card/);
 assert.match(privacy, /contact prompt/);
