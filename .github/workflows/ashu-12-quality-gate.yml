@@ -53,3 +53,6 @@ jobs:
       - name: Run Lighthouse CI (mobile)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json
 
+      - name: Publish Lighthouse score summary in job logs
+        run: node scripts/lighthouse-summary.mjs
+
