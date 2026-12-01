@@ -1,4 +1,4 @@
-name: Ashu Website 12.0 quality gate
+name: Ashu Website evidence-based quality gate
 
 on:
   pull_request:
@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ashu-website-12-quality-${{ github.event.pull_request.number || github.ref }}
+  group: ashu-website-quality-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: TypeScript and production build
+    name: TypeScript, build, SEO smoke and Lighthouse
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -44,4 +44,12 @@ jobs:
           CRON_SECRET: build-only-placeholder
           ENABLE_CONTACT_SUBMISSIONS: "false"
           ENABLE_CHATBOT: "false"
+
+      - name: Verify routes, metadata, sitemap, robots and security headers
+        run: npm run test:seo
+        env:
+          BASE_URL: http://127.0.0.1:3000
+
+      - name: Run Lighthouse CI (mobile)
+        run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json
 
