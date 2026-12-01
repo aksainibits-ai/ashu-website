@@ -74,7 +74,10 @@ export async function POST(request: Request) {
       message: "Visitor voluntarily requested a response via the website contact prompt. Preferred channel: " +
         (validPhone ? "WhatsApp." : "Email."),
       consent_at: now.toISOString(),
-      retention_until: retentionUntil
+      retention_until: retentionUntil,
+      status: "new",
+      internal_notes: null,
+      updated_at: now.toISOString()
     }).select("id").single();
 
     if (error || !data) return reply({ error: "Submissions are temporarily unavailable." }, 503);
