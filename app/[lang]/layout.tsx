@@ -8,6 +8,7 @@ const siteUrl=process.env.NEXT_PUBLIC_SITE_URL||"https://ashu-website-two.vercel
 export async function generateMetadata({params}:{params:Promise<{lang:string}>}):Promise<Metadata>{
  const {lang}=await params;const hindi=lang==="hi";
  return {
+  metadataBase:new URL(siteUrl),
   title:hindi?"अधिवक्ता आशुतोष सैनी | कानूनी जानकारी":"Advocate Ashutosh Saini | Legal Information",
   description:hindi?"अधिवक्ता आशुतोष सैनी, रोहिणी, दिल्ली का व्यावसायिक परिचय और सामान्य कानूनी जानकारी।":"Professional profile and general legal information of Advocate Ashutosh Saini, Rohini, Delhi.",
   openGraph:{type:"website",locale:hindi?"hi_IN":"en_IN",siteName:"Advocate Ashutosh Saini",url:siteUrl,title:hindi?"अधिवक्ता आशुतोष सैनी | कानूनी जानकारी":"Advocate Ashutosh Saini | Legal Information"},
