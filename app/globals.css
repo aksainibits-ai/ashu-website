@@ -36,3 +36,9 @@ body.light{--bg:#f5f2eb;--panel:#fff;--text:#172033;--muted:#596273;color:var(--
 @keyframes smart-enquiry-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:640px){.smart-enquiry-wrap{bottom:5rem;width:calc(100vw - 24px)}.smart-enquiry-card{padding:17px;max-height:70vh}}
 @media(prefers-reduced-motion:reduce){.smart-enquiry-card{animation:none}}
+
+
+.smart-enquiry-cta-row{display:flex;align-items:center;gap:5px;justify-content:center;pointer-events:auto;animation:smart-enquiry-in .45s ease both}
+.smart-enquiry-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:linear-gradient(135deg,#e5c98e,#b89150);color:#17130d;font-size:12px;font-weight:700;box-shadow:0 10px 32px rgba(0,0,0,.28);transition:transform .2s,filter .2s}
+.smart-enquiry-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.smart-enquiry-cta-dismiss{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(200,169,107,.3);border-radius:50%;background:#101827;color:#e8d5ad}
