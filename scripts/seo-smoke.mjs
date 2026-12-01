@@ -23,7 +23,7 @@ try {
     if (!/<link rel="canonical" href="[^"]+"/i.test(html)) failures.push(path + ": missing canonical URL");
     if (!/<link rel="alternate" href[Ll]ang="en" href="[^"]+"/i.test(html) || !/<link rel="alternate" href[Ll]ang="hi" href="[^"]+"/i.test(html)) failures.push(path + ": missing bilingual hreflang alternates");
     if (path.includes("/appointments") && (!html.includes("Request an appointment") && !html.includes("अपॉइंटमेंट का अनुरोध करें"))) failures.push(path + ": appointment request form is not rendered");
-    if (path.includes("/appointments") && !html.toLowerCase().includes("pending")) failures.push(path + ": pending-until-office-confirmation notice is missing");
+    if (path.includes("/appointments") && !(path.startsWith("/hi/") ? html.includes("लंबित") : html.toLowerCase().includes("pending"))) failures.push(path + ": pending-until-office-confirmation notice is missing");
     for (const header of ["x-content-type-options", "x-frame-options", "referrer-policy", "strict-transport-security", "x-permitted-cross-domain-policies"]) {
       if (!response.headers.get(header)) failures.push(path + ": missing " + header + " header");
     }
