@@ -18,6 +18,7 @@ function FirstVisitDisclaimer({lang}:{lang:Lang}){
   if(!accepted)return;
   try{window.localStorage.setItem("ashu-website-disclaimer-accepted-v1","yes");}catch{}
   setVisible(false);
+  window.dispatchEvent(new Event("ashu-disclaimer-accepted"));
  }
  if(!visible)return null;
  const en=lang==="en";
