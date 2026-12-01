@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:seo": "node scripts/seo-smoke.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
