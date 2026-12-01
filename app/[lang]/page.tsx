@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {ArrowUpRight,BookOpen,BriefcaseBusiness,Building2,FileCheck2,Landmark,MessageCircle,Scale,ShieldCheck,Gavel,FileText,Home as HomeIcon,ClipboardCheck} from "lucide-react";
-import {copy,Lang,practiceAreas,profile} from "@/lib/content";
+import {copy,Lang,practiceAreas,practiceAreasHindi,profile} from "@/lib/content";
 export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
  const {lang}=await params;
  if(lang!=="en"&&lang!=="hi")notFound();
- const en=lang==="en";const c=copy[lang];
+ const en=lang==="en";const c=copy[lang];const localizedPracticeAreas=en?practiceAreas:practiceAreasHindi;
  const t=en?{
   eyebrow:"Professional profile · Legal information · Delhi",lead:"A clearer view of",accent:"the law.",intro:"A professional profile and a carefully curated resource for understanding legal concepts, court processes and public legal information.",primary:"Explore the professional profile",secondary:"Browse areas of practice",note:"This website provides general information. It does not offer individual legal advice or solicit legal work.",
   principles:[["Clarity","Plain-language information about legal concepts and procedures."],["Care","A measured, respectful approach to professional information."],["Responsibility","Verify current law through official sources."]],
@@ -55,7 +55,7 @@ export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
   </section>
   <section className="container relative z-10 -mt-1 grid gap-4 pb-8 md:grid-cols-3">{t.principles.map((item,i)=><div className="principle-card panel p-6" key={item[0]}><span className="eyebrow">0{i+1} / {en?"OUR APPROACH":"हमारा दृष्टिकोण"}</span><h2 className="serif mt-3 text-2xl">{item[0]}</h2><p className="muted mt-2 text-sm leading-6">{item[1]}</p></div>)}</section>
   <section className="section"><div className="container"><div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><div className="eyebrow mb-3">{en?"Professional overview":"व्यावसायिक परिचय"}</div><h2 className="serif text-4xl md:text-5xl">{t.areas}</h2><p className="muted mt-4 max-w-2xl leading-7">{t.areaIntro}</p></div><Link href={"/"+lang+"/practice-areas"} className="text-sm gold hover:underline">{en?"View all areas":"सभी क्षेत्र देखें"} ↗</Link></div>
-   <div className="card-grid">{practiceAreas.slice(0,8).map((area,i)=>{const Icon=icons[i%icons.length];return <article className="area-card panel group p-6" key={area}><div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-xl border border-gold/25 bg-gold/[.07] gold"><Icon size={20}/></span><span className="text-xs muted">0{i+1}</span></div><h3 className="serif mt-6 text-xl leading-snug">{area}</h3><div className="mt-5 h-px w-10 bg-gold/60 transition-all duration-300 group-hover:w-20"/></article>})}</div><p className="muted mt-6 text-xs leading-6">{c.practiceIntro}</p>
+   <div className="card-grid">{localizedPracticeAreas.slice(0,8).map((area,i)=>{const Icon=icons[i%icons.length];return <article className="area-card panel group p-6" key={area}><div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-xl border border-gold/25 bg-gold/[.07] gold"><Icon size={20}/></span><span className="text-xs muted">0{i+1}</span></div><h3 className="serif mt-6 text-xl leading-snug">{area}</h3><div className="mt-5 h-px w-10 bg-gold/60 transition-all duration-300 group-hover:w-20"/></article>})}</div><p className="muted mt-6 text-xs leading-6">{c.practiceIntro}</p>
   </div></section>
   <section className="section resource-band"><div className="container"><div className="eyebrow mb-3">{en?"A useful place to begin":"जानकारी की शुरुआत"}</div><h2 className="serif max-w-3xl text-4xl leading-tight md:text-5xl">{t.resourcesTitle}</h2><p className="muted mt-5 max-w-2xl leading-7">{t.resourcesIntro}</p>
    <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{resources.map(item=>{const Icon=item.icon;return <Link className="resource-card panel group p-6" href={"/"+lang+"/"+item.path} key={item.path}><span className="grid h-12 w-12 place-items-center rounded-full bg-gold/10 gold"><Icon size={21}/></span><h3 className="serif mt-6 text-2xl">{item.title}</h3><p className="muted mt-3 min-h-12 text-sm leading-6">{item.desc}</p><span className="mt-6 inline-flex items-center gap-2 text-sm gold">{item.label}<ArrowUpRight size={16}/></span></Link>})}</div>
