@@ -1,0 +1,47 @@
+name: Ashu Website 12.0 quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ashu-website-12-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: TypeScript and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check the complete application
+        run: npm run typecheck
+
+      - name: Build the production application
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://ashu-website-two.vercel.app
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_build_placeholder
+          SUPABASE_SECRET_KEY: sb_secret_build_placeholder
+          CRON_SECRET: build-only-placeholder
+          ENABLE_CONTACT_SUBMISSIONS: "false"
+          ENABLE_CHATBOT: "false"
+

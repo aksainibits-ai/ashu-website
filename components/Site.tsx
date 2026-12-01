@@ -5,7 +5,7 @@ import {Menu, X, Moon, Sun, MessageCircle} from "lucide-react";
 import {copy,navKeys,Lang,profile} from "@/lib/content";
 import LegalChatbot from "@/components/LegalChatbot";
 
-const paths:Record<string,string>={home:"",about:"about",experience:"experience",qualifications:"qualifications",practice:"practice-areas",guide:"legal-guide",courts:"courts",blog:"blog",contact:"contact",disclaimer:"disclaimer",privacy:"privacy",faqs:"faqs"};
+const paths:Record<string,string>={home:"",about:"about",experience:"experience",qualifications:"qualifications",practice:"practice-areas",guide:"legal-guide",courts:"courts",blog:"blog",contact:"contact",appointments:"appointments",disclaimer:"disclaimer",privacy:"privacy",faqs:"faqs"};
 
 function FirstVisitDisclaimer({lang}:{lang:Lang}){
  const [visible,setVisible]=useState(false);
