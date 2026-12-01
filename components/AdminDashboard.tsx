@@ -147,7 +147,7 @@ export default function AdminDashboard({ role }: { role: "owner" | "advocate" | 
       <button className="btn" disabled={busy || !sources.trim()} onClick={generate}>{busy ? "Working…" : "Generate English + Hindi drafts"}</button>
     </section>
 
-    <section className="space-y-4">
+    <section id="article-review" className="space-y-4 scroll-mt-24">
       <div className="flex items-center justify-between gap-4">
         <h2 className="serif text-2xl">Article review queue</h2>
         <button className="btn btn-outline" disabled={busy} onClick={() => load().catch(e => setNotice(e.message))}>Refresh</button>
@@ -197,7 +197,7 @@ export default function AdminDashboard({ role }: { role: "owner" | "advocate" | 
       </article>)}
     </section>
 
-    {mayApprove && <section className="space-y-4">
+    {mayApprove && <section id="private-enquiries" className="space-y-4 scroll-mt-24">
       <div className="flex flex-wrap justify-between items-center gap-3">
         <div><h2 className="serif text-2xl">Private enquiries</h2><p className="muted text-sm mt-1">{openEnquiries} open · {enquiries.length} total · {visibleEnquiries.length} matching</p></div>
         <button className="btn btn-outline" disabled={busy} onClick={() => loadEnquiries().catch(e => setNotice(e.message))}>Refresh</button>
