@@ -10,6 +10,7 @@ const admin = readFileSync("components/AdminDashboard.tsx", "utf8");
 const layout = readFileSync("app/[lang]/layout.tsx", "utf8");
 
 assert.match(component, /ashu-website-disclaimer-accepted-v1/);
+assert.match(component, /ashu-disclaimer-accepted/);
 assert.match(component, /7 \* 24 \* 60 \* 60 \* 1000/);
 assert.match(component, /setOpen\(true\)/);
 assert.match(component, /channel === "whatsapp"/);
