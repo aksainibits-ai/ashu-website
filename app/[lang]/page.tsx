@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {ArrowUpRight,BookOpen,BriefcaseBusiness,Building2,FileCheck2,Landmark,MessageCircle,Scale,ShieldCheck,Gavel,FileText,Home as HomeIcon,ClipboardCheck} from "lucide-react";
+import {ArrowUpRight,BookOpen,BriefcaseBusiness,Building2,FileCheck2,Landmark,MessageCircle,Scale,ShieldCheck,Gavel,FileText,Home as HomeIcon,ClipboardCheck,CalendarDays} from "lucide-react";
 import {copy,Lang,practiceAreas,practiceAreasHindi,profile} from "@/lib/content";
 export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
  const {lang}=await params;
@@ -26,12 +26,12 @@ export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
   {title:"Legal knowledge",desc:"Read general explainers and bilingual articles.",label:"Explore the legal blog",path:"blog",icon:BookOpen},
   {title:"Common questions",desc:"Find concise answers about this website and general legal topics.",label:"Browse FAQs",path:"faqs",icon:MessageCircle},
   {title:"Courts & procedure",desc:"Review general information about courts and jurisdiction.",label:"View court information",path:"courts",icon:Landmark},
-  {title:"Guided legal information",desc:"Explore a topic and privately prepare relevant records using a simple guide.",label:"Open the legal guide",path:"legal-guide",icon:ClipboardCheck}
+  {title:"Guided legal information",desc:"Explore a topic and privately prepare relevant records using a simple guide.",label:"Open the legal guide",path:"legal-guide",icon:ClipboardCheck},\n  {title:"Appointment requests",desc:"View office-published availability and request a 30-minute consultation. Confirmation is provided separately by the office.",label:"View appointment information",path:"appointments",icon:CalendarDays}
  ]:[
   {title:"कानूनी जानकारी",desc:"सामान्य लेख और द्विभाषी सामग्री पढ़ें।",label:"कानूनी ब्लॉग देखें",path:"blog",icon:BookOpen},
   {title:"सामान्य प्रश्न",desc:"वेबसाइट और सामान्य कानूनी विषयों के संक्षिप्त उत्तर।",label:"प्रश्नोत्तर देखें",path:"faqs",icon:MessageCircle},
   {title:"न्यायालय एवं प्रक्रिया",desc:"न्यायालयों और क्षेत्राधिकार की सामान्य जानकारी।",label:"न्यायालय जानकारी",path:"courts",icon:Landmark},
-  {title:"मार्गदर्शित कानूनी जानकारी",desc:"सरल मार्गदर्शिका से विषय समझें और संबंधित रिकॉर्ड निजी रूप से व्यवस्थित करें।",label:"कानूनी मार्गदर्शिका खोलें",path:"legal-guide",icon:ClipboardCheck}
+  {title:"मार्गदर्शित कानूनी जानकारी",desc:"सरल मार्गदर्शिका से विषय समझें और संबंधित रिकॉर्ड निजी रूप से व्यवस्थित करें।",label:"कानूनी मार्गदर्शिका खोलें",path:"legal-guide",icon:ClipboardCheck},\n  {title:"अपॉइंटमेंट अनुरोध",desc:"कार्यालय द्वारा प्रकाशित उपलब्धता देखें और 30 मिनट के परामर्श का अनुरोध करें। पुष्टि कार्यालय अलग से करेगा।",label:"अपॉइंटमेंट जानकारी देखें",path:"appointments",icon:CalendarDays}
  ];
  const wa="https://wa.me/"+profile.phone.replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(en?"Hello, I am writing for general professional information. Kindly guide me on the appropriate next step.":"नमस्ते, मैं सामान्य व्यावसायिक जानकारी के लिए संपर्क कर रहा/रही हूँ। कृपया उचित अगले कदम के बारे में मार्गदर्शन दें।");
  const mail="mailto:"+profile.email+"?subject="+encodeURIComponent(en?"General professional enquiry":"सामान्य व्यावसायिक पूछताछ");
