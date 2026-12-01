@@ -41,9 +41,11 @@ export default function SmartEnquiryPrompt({ enabled, lang }: { enabled: boolean
     };
     const timer = window.setTimeout(maybeShow, 24000);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("ashu-disclaimer-accepted", maybeShow);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("ashu-disclaimer-accepted", maybeShow);
     };
   }, [enabled]);
 
