@@ -1,69 +1,71 @@
 # Ashu Website — Advocate Ashutosh Saini
 
-Bilingual (English/Hindi) Next.js website and private editorial workflow.
+Bilingual (English/Hindi) public professional-information website, legal-information assistant and private office workflow.
 
 ## Stack
 
-- Next.js App Router, TypeScript and Tailwind CSS
+- Next.js App Router, React and TypeScript
 - Vercel hosting and scheduled jobs
 - Supabase Auth, Postgres and Row Level Security
-- OpenAI API called only from server routes
-- English/Hindi public article publishing with advocate approval
+- Optional OpenAI API integration; curated legal knowledge works without an API key
 
-## Core routes
+## Public routes
 
-- Public website: \`/en/\` and \`/hi/\`
-- Blog: \`/[lang]/blog\` and \`/[lang]/blog/[slug]\`
-- Admin: \`/[lang]/admin\`
-- Admin sign-in: \`/[lang]/admin/login\`
-- Auth callback: \`/auth/callback\`
+- Website: `/en/` and `/hi/`
+- Professional profile: `/[lang]/about`
+- Practice areas: `/[lang]/practice-areas`
+- Guided legal information: `/[lang]/legal-guide`
+- FAQs: `/[lang]/faqs`
+- Courts and jurisdiction: `/[lang]/courts`
+- Legal blog: `/[lang]/blog` and `/[lang]/blog/[slug]`
+- Appointment requests: `/[lang]/appointments`
+- Contact, privacy and disclaimer: `/[lang]/contact`, `/[lang]/privacy`, `/[lang]/disclaimer`
 
-## Admin and roles
+The appointment page displays office-published slots. Requests are 30 minutes, in-person or online, and remain pending until separately confirmed by the office. Appointment requests do not create an advocate-client relationship.
 
-- No public registration. Administrators are invited in Supabase Auth.
-- Each admin API verifies the authenticated user with Supabase Auth and reads the server-controlled \`profiles.role\`.
-- \`owner\`: full admin access.
-- \`advocate\`: edit, approve, publish, schedule and delete articles; view enquiries.
-- \`editor\`: prepare/edit drafts and submit them for review; cannot approve or publish.
-- Only the advocate/owner can approve. Publication requires a previously approved article.
-- The privileged Supabase secret is isolated in server-only modules.
+## Ashu AI
 
-Run \`sql/production_schema.sql\` in a newly created Supabase project, then follow \`sql/ADMIN_SETUP.md\` to invite and assign the two administrator accounts.
+- Bilingual assistant with a curated legal knowledge base; no API key is required for the fallback.
+- Optional server-side OpenAI responses when configured by the site operator.
+- Official legal-resource links and clear general-information-only boundaries.
+- Chat transcripts are not stored by the website. Visitors can clear the current in-memory conversation.
+- Visitors are warned not to submit case facts, personal identifiers, documents or confidential information.
 
-## Bilingual editorial workflow
+## Private administration
 
-- Supply URLs from the allowlisted official primary-source domains.
-- The server fetches source text and asks OpenAI for an English/Hindi draft pair.
-- Both entries are saved with source URLs and verification notes in \`draft\` status.
-- The admin can edit, send to review, approve, publish now, schedule or archive/delete.
-- A daily Vercel Cron job can read explicitly configured official RSS/Atom feeds and create one draft pair. A second daily job publishes only articles that were approved by an advocate and whose scheduled time has passed.
-- AI research is not a substitute for checking original judgments, statutory text, dates and citations. Advocate review remains mandatory.
+- No public administrator registration. Staff are invited through Supabase Auth.
+- Roles are stored in server-controlled `profiles.role`: `owner`, `advocate`, `editor`.
+- Admin dashboard, appointment management, enquiry workflow, client CRM, operational insights and AI knowledge training.
+- Bilingual blog drafting and advocate approval workflow. AI-generated drafts are never automatically published.
+- Private enquiries and client records are server-only; do not add public Data API policies.
+- The current application does not provide a client document vault or authenticated client portal. Do not expose case files or client records until verified client identity, account ownership, row-level isolation, consent, auditability and recovery procedures have been implemented and tested.
 
-## Enquiries and chatbot
+## Environment configuration
 
-- Contact submissions are disabled by default.
-- If deliberately enabled after privacy and professional-conduct review, the server validates consent and fields, rate-limits requests and stores submissions with a 90-day retention timestamp.
-- Enquiries have no public Data API policy. Only an authenticated owner/advocate endpoint can read them.
-- A daily retention job deletes expired enquiries.
-- Chatbot responses are not persisted. The API is rate-limited and warns against sharing personal/confidential information. It provides general legal information only.
-- OpenAI and Supabase secrets are server-only; never use a \`NEXT_PUBLIC_\` prefix for secret keys.
+See `.env.example`. Secrets must remain server-side; never use a `NEXT_PUBLIC_` prefix for privileged credentials. Keep public contact submissions, chatbot AI mode and optional integrations disabled until the required legal, privacy and provider reviews are complete.
 
-## Required environment variables
+Required values for connected features include the Supabase project URL, publishable key and server-only secret. Optional AI drafting/replies require a server-side OpenAI key. Scheduled jobs require a strong `CRON_SECRET` and verified official feed URLs.
 
-See \`.env.example\`. In Vercel, configure Supabase URL, publishable key, server secret, OpenAI key, CRON_SECRET and verified official feed URLs. Keep \`ENABLE_CONTACT_SUBMISSIONS=false\` and \`ENABLE_CHATBOT=false\` until the required review and testing are complete.
+## Local development and release gates
 
-## Local development
+Use Node.js 22 (see `package.json`).
 
-1. Use Node.js 20 or newer.
-2. Install dependencies with \`npm install\`.
-3. Copy \`.env.example\` to \`.env.local\` and fill in test project values.
-4. Run \`npm run dev\`.
-5. Run \`npm run typecheck\` and \`npm run build\` before deployment.
+1. Install dependencies with `npm install`.
+2. Configure local test values in `.env.local` based on `.env.example`.
+3. Run `npm run dev`.
+4. Run `npm run typecheck` and `npm run build` before release.
 
-## Not yet operational until configured
+The Ashu Website 12.0 pull-request quality gate runs TypeScript validation and a production build before merge. The production smoke workflow checks the canonical production routes after a push to `main`.
 
-The code is committed as an implementation foundation. It is not a live connected service until a Supabase project exists, schema is applied, administrator UUIDs are assigned, Vercel secrets and cron feeds are configured, and builds/security checks pass. The current connected Supabase account did not expose a project when inspected.
+## Database and security
+
+- Review `sql/production_schema.sql` and `sql/ADMIN_SETUP.md` before applying schema changes or inviting staff.
+- Privileged Supabase keys are isolated in server-only modules.
+- Public chat is not persisted; private enquiry and CRM access is role-checked server-side.
+- Keep RLS enabled on exposed tables. Do not use user-editable `user_metadata` for authorization.
+- Enable Supabase leaked-password protection and administrator MFA in the Supabase Auth settings; the application must not claim MFA is enforced until an AAL2 check is implemented and verified.
+- Review backups, retention, incident response and professional-conduct requirements before enabling data collection.
 
 ## Professional and privacy compliance
 
-This is an informational site, not legal clearance. BCI Rule 36 and applicable requirements must be reviewed before public launch. A disclaimer does not make otherwise prohibited advertising or solicitation permissible. Confirm enrolment and Bar Council details, allowed website information, approved content, exact office location, privacy notice, consent, retention and vendor terms before enabling data collection or outreach.
+The website provides general information, not legal advice. It must not make guarantees, unsupported claims, rankings, testimonials or pressure-based solicitations. Review the content and all contact/appointment flows against Bar Council of India rules and applicable privacy requirements before public use. A disclaimer alone does not establish compliance.
