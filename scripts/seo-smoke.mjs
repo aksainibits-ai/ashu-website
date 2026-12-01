@@ -13,7 +13,8 @@ try {
     await sleep(1000);
   }
   if (!ready) throw new Error("Next.js production server did not become ready within 60 seconds");
-  const pages = ["/en", "/hi", "/en/appointments", "/hi/appointments", "/en/legal-guide", "/hi/legal-guide", "/en/faqs", "/hi/faqs"];
+  const publicPages = ["", "about", "experience", "qualifications", "practice-areas", "courts", "blog", "legal-guide", "appointments", "contact", "disclaimer", "privacy", "faqs"];
+  const pages = publicPages.flatMap((page) => ["/en" + (page ? "/" + page : ""), "/hi" + (page ? "/" + page : "")]);
   for (const path of pages) {
     const response = await request(path);
     if (!response.ok) { failures.push(path + ": HTTP " + response.status); continue; }
@@ -34,7 +35,7 @@ try {
   if (!sitemapResponse.ok) failures.push("/sitemap.xml: HTTP " + sitemapResponse.status);
   else {
     const xml = await sitemapResponse.text();
-    for (const path of ["/en/legal-guide", "/hi/legal-guide", "/en/appointments", "/hi/appointments"]) if (!xml.includes(path)) failures.push("sitemap missing " + path);
+    for (const path of ["/en/legal-guide", "/hi/legal-guide", "/en/appointments", "/hi/appointments", "/en/about", "/hi/about", "/en/practice-areas", "/hi/practice-areas", "/en/courts", "/hi/courts", "/en/blog", "/hi/blog", "/en/contact", "/hi/contact"]) if (!xml.includes(path)) failures.push("sitemap missing " + path);
   }
   const robotsResponse = await request("/robots.txt");
   if (!robotsResponse.ok) failures.push("/robots.txt: HTTP " + robotsResponse.status);
