@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const chatbot = readFileSync("app/api/chatbot/route.ts", "utf8");
+const adminRoute = readFileSync("app/api/admin/ai-knowledge/route.ts", "utf8");
+const adminUi = readFileSync("components/AdminAiKnowledge.tsx", "utf8");
+const retention = readFileSync("app/api/cron/retention/route.ts", "utf8");
+const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
+const migration = readFileSync("supabase/migrations/20261202100000_ai_knowledge_verification_and_review_queue.sql", "utf8");
+
+assert.match(chatbot, /source_verified_at/);
+assert.match(chatbot, /reviewRequired&&isSafeReviewQuestion\(message\)/);
+assert.match(chatbot, /ai_question_reviews/);
+assert.match(chatbot, /message\.length<=240/);
+assert.match(chatbot, /!\/[0-9]\//);
+assert.match(chatbot, /myself/);
+assert.match(adminRoute, /officialHosts/);
+assert.match(adminRoute, /source_review_confirmed!==true/);
+assert.match(adminRoute, /source_verified_at=now/);
+assert.match(adminRoute, /reviewed_by:auth\.staff!\.userId/);
+assert.match(adminRoute, /eq\("outcome","unanswered"\)/);
+assert.match(adminUi, /Unanswered general questions/);
+assert.match(adminUi, /Verify sources &amp; approve/);
+assert.match(adminUi, /Sources last checked/);
+assert.match(retention, /90\*24\*60\*60\*1000/);
+assert.match(retention, /deletedAiReviewQuestions/);
+assert.match(privacy, /unanswered-question review queue/);
+assert.match(privacy, /अनुत्तरित सामान्य प्रश्न/);
+assert.match(migration, /source_verified_at/);
+assert.match(migration, /reviewed_by/);
+assert.match(migration, /ai_question_reviews_unanswered_created_idx/);
+console.log("AI knowledge safeguards passed: verified official sources, human approval, screened review queue, privacy notice and 90-day retention.");

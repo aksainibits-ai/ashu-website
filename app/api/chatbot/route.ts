@@ -72,15 +72,15 @@ async function fallback(message:string,language:Language){
  try {
   const { createAdminClient } = await import("@/lib/supabase/admin");
   const db=createAdminClient();
-  const {data}=await db.from("ai_knowledge_entries").select("title,question_patterns,answer,source_urls,category").eq("language",language).eq("status","approved").limit(150);
+  const {data}=await db.from("ai_knowledge_entries").select("title,question_patterns,answer,source_urls,category,source_verified_at,law_version").eq("language",language).eq("status","approved").not("source_verified_at","is",null).limit(150);
   const custom=(data||[]).map((row:any)=>({language,title:row.title,patterns:Array.isArray(row.question_patterns)?row.question_patterns:[],answer:row.answer,category:row.category||"general",sources:Array.isArray(row.source_urls)?row.source_urls:[]}));
   const match=answerFromKnowledge(message,language,custom);
-  if(match)return {answer:match.answer,sources:match.sources.length?match.sources:getSources(message,language),mode:"faq" as const};
+  if(match)return {answer:match.answer,sources:match.sources.length?match.sources:getSources(message,language),mode:"faq" as const,reviewRequired:false};
  } catch {}
  const builtIn=answerFromKnowledge(message,language);
- if(builtIn)return {answer:builtIn.answer,sources:builtIn.sources,mode:"faq" as const};
- const match=findFaq(message,language);
- return {answer:match?.answer??(language==="hi"?"इस विषय पर उपलब्ध स्वीकृत जानकारी में सटीक उत्तर नहीं मिला। कृपया India Code या संबंधित न्यायालय की आधिकारिक वेबसाइट देखें। मैं व्यक्तिगत कानूनी सलाह नहीं दे सकता।":"I could not find a reliable match in the approved knowledge library. Please consult India Code or the relevant court's official website. I cannot provide individual legal advice."),sources:getSources(message,language),mode:"faq" as const};
+ if(builtIn)return {answer:builtIn.answer,sources:builtIn.sources,mode:"faq" as const,reviewRequired:false};
+ const faqMatch=findFaq(message,language);
+ return {answer:faqMatch?.answer??(language==="hi"?"इस विषय पर उपलब्ध स्वीकृत जानकारी में सटीक उत्तर नहीं मिला। कृपया India Code या संबंधित न्यायालय की आधिकारिक वेबसाइट देखें। मैं व्यक्तिगत कानूनी सलाह नहीं दे सकता।":"I could not find a reliable match in the approved knowledge library. Please consult India Code or the relevant court's official website. I cannot provide individual legal advice."),sources:getSources(message,language),mode:"faq" as const,reviewRequired:!faqMatch};
 }
 async function generateAiAnswer(message:string,language:Language){
  const apiKey=process.env.OPENAI_API_KEY;if(!apiKey)return null;
@@ -113,6 +113,11 @@ function hasSensitiveDetails(message:string){
  const compact=message.replace(/[\s-]/g,"");
  return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(message)||/(?:\+?91[- ]?)?[6-9]\d{9}/.test(message)||/(?:^|\D)\d{12}(?:\D|$)/.test(compact)||/\b[A-Z]{5}\d{4}[A-Z]\b/i.test(message);
 }
+function isSafeReviewQuestion(message:string){
+ return message.length<=240&&!/[0-9]/.test(message)&&!hasSensitiveDetails(message)&&
+  !/(?:^|\\s)(?:i|me|my|mine|we|our|us|myself)(?:\\s|$)/i.test(message)&&
+  !/(मेरा|मेरी|मेरे|मुझे|हम|हमारा|हमारी|हमारे)/.test(message);
+}
 
 function classifyQuestion(message:string):"case_specific"|"prompt_injection"|"general" {
  const text=message.normalize("NFC").toLocaleLowerCase();
@@ -142,7 +147,18 @@ export async function POST(request:Request){
   if(classification==="case_specific")return NextResponse.json({answer:language==="hi"?"मैं किसी व्यक्तिगत मामले का आकलन, कानूनी रणनीति, दस्तावेज़ की समीक्षा या यह निर्देश नहीं दे सकता कि आपको कौन-सा कदम उठाना चाहिए। कृपया इस चैट में मामले के तथ्य साझा न करें। संबंधित दस्तावेज़ और समय-सीमाएँ देखकर स्वतंत्र रूप से चुने गए अधिवक्ता से सलाह लें। यह सहायक केवल सामान्य जानकारी देता है, कानूनी सलाह नहीं।":"I cannot assess an individual matter, recommend a legal strategy, review documents or tell you what step to take. Please do not share case facts in this chat. Consult an independently chosen advocate who can review the relevant documents and deadlines. This assistant provides general information only, not legal advice.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
   let result=null;
   if(process.env.OPENAI_API_KEY){try{result=await generateAiAnswer(message,language);}catch{result=null;}}
-  result??=await fallback(message,language);
+  if(!result){
+   const fallbackResult=await fallback(message,language);
+   if(fallbackResult.reviewRequired&&isSafeReviewQuestion(message)){
+    try{
+     const {createAdminClient}=await import("@/lib/supabase/admin");
+     const db=createAdminClient();
+     await db.from("ai_question_reviews").insert({question:message,language,confidence:0,outcome:"unanswered"});
+    }catch{}
+   }
+   const {reviewRequired,...publicFallback}=fallbackResult;
+   result=publicFallback;
+  }
   return NextResponse.json(result,{headers:{"Cache-Control":"no-store"}});
  }catch{return NextResponse.json({error:"The assistant is temporarily unavailable."},{status:503});}
 }
