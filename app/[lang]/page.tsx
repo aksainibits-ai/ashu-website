@@ -5,9 +5,9 @@ import {ArrowUpRight,BookOpen,BriefcaseBusiness,Building2,FileCheck2,Landmark,Me
 import {copy,Lang,practiceAreas,practiceAreasHindi,profile} from "@/lib/content";
 export async function generateMetadata({params}:{params:Promise<{lang:Lang}>}):Promise<Metadata>{
  const {lang}=await params;const hi=lang==="hi";const base=(process.env.NEXT_PUBLIC_SITE_URL||"https://ashu-website-two.vercel.app").replace(/\/$/,"");
- const title=hi?"दिल्ली में व्यावसायिक परिचय":"Professional Profile, Delhi";
+ const title=hi?"अधिवक्ता आशुतोष सैनी | व्यावसायिक परिचय और कानूनी जानकारी, दिल्ली":"Advocate Ashutosh Saini | Professional Profile and Legal Information, Delhi";
  const description=hi?"अधिवक्ता आशुतोष सैनी का व्यावसायिक परिचय और सामान्य कानूनी जानकारी।":"Professional profile of Advocate Ashutosh Saini and general legal information from Delhi.";
- return {title,description,alternates:{canonical:`${base}/${lang}`,languages:{en:`${base}/en`,hi:`${base}/hi`}},openGraph:{title,description,url:`${base}/${lang}`,type:"website",locale:hi?"hi_IN":"en_IN"}};
+ return {title,description,alternates:{canonical:`${base}/${lang}`,languages:{en:`${base}/en`,hi:`${base}/hi`,"x-default":`${base}/en`}},openGraph:{title,description,url:`${base}/${lang}`,type:"website",locale:hi?"hi_IN":"en_IN"}};
 }
 
 export default async function Home({params}:{params:Promise<{lang:Lang}>}) {

@@ -1,5 +1,5 @@
-const CACHE = "ashu-public-v3";
-const CORE = ["/icon.svg", "/manifest.webmanifest", "/en/", "/hi/"];
+const CACHE = "ashu-public-v4";
+const CORE = ["/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/manifest.webmanifest", "/offline.html", "/en/", "/hi/"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
@@ -31,7 +31,7 @@ self.addEventListener("fetch", event => {
           void caches.open(CACHE).then(cache => cache.put(request, copy));
         }
         return response;
-      }).catch(async () => (await caches.match(request)) || (await caches.match("/en/")) || Response.error())
+      }).catch(async () => (await caches.match(request)) || (await caches.match("/offline.html")) || Response.error())
     );
     return;
   }
