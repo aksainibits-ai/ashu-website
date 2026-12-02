@@ -7,6 +7,7 @@ const adminUi = readFileSync("components/AdminAiKnowledge.tsx", "utf8");
 const retention = readFileSync("app/api/cron/retention/route.ts", "utf8");
 const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
 const migration = readFileSync("supabase/migrations/20261202100000_ai_knowledge_verification_and_review_queue.sql", "utf8");
+const fkMigration = readFileSync("supabase/migrations/20261202110000_ai_knowledge_review_fk_indexes.sql", "utf8");
 
 assert.match(chatbot, /source_verified_at/);
 assert.match(chatbot, /reviewRequired&&isSafeReviewQuestion\(message\)/);
@@ -33,4 +34,6 @@ assert.match(migration, /source_verified_at/);
 assert.match(migration, /reviewed_by/);
 assert.match(migration, /\x27reviewed\x27, \x27dismissed\x27/);
 assert.match(migration, /ai_question_reviews_unanswered_created_idx/);
+assert.match(fkMigration, /ai_knowledge_entries_source_verified_by_idx/);
+assert.match(fkMigration, /ai_question_reviews_reviewed_by_idx/);
 console.log("AI knowledge safeguards passed: verified official sources, human approval, screened review queue, privacy notice and 90-day retention.");
