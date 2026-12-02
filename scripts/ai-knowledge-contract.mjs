@@ -27,6 +27,6 @@ assert.match(retention, /deletedAiReviewQuestions/);
 assert.match(privacy, /unanswered-question review queue/);
 assert.match(privacy, /अनुत्तरित सामान्य प्रश्न/);
 assert.match(migration, /source_verified_at/);
-assert.match(migration, /reviewed_by/);
+assert.match(migration, /reviewed_by/);\nassert.match(migration, /\x27reviewed\x27, \x27dismissed\x27/);
 assert.match(migration, /ai_question_reviews_unanswered_created_idx/);
 console.log("AI knowledge safeguards passed: verified official sources, human approval, screened review queue, privacy notice and 90-day retention.");
