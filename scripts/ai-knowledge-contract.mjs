@@ -18,7 +18,7 @@ assert.match(adminRoute, /officialHosts/);
 assert.match(adminRoute, /source_review_confirmed!==true/);
 assert.match(adminRoute, /source_verified_at=now/);
 assert.match(adminRoute, /reviewed_by:auth\.staff!\.userId/);
-assert.match(adminRoute, /eq\("outcome","unanswered"\)/);
+assert.match(adminRoute, /eq\("outcome","unanswered"\)/);\nassert.match(adminRoute, /canApprove\(auth\.staff!\.role\)/);
 assert.match(adminUi, /Unanswered general questions/);
 assert.match(adminUi, /Verify sources &amp; approve/);
 assert.match(adminUi, /Sources last checked/);

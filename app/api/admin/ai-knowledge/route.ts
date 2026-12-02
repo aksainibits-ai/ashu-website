@@ -17,10 +17,12 @@ async function authorised(request:Request){
 export async function GET(request:Request){
  const auth=await authorised(request);if(auth.error)return auth.error;
  const db=createAdminClient();
- const [entriesResult,reviewsResult]=await Promise.all([
-  db.from("ai_knowledge_entries").select("id,language,title,question_patterns,answer,source_urls,category,status,review_note,law_version,source_verified_at,updated_at").order("updated_at",{ascending:false}).limit(200),
-  db.from("ai_question_reviews").select("id,question,language,confidence,outcome,created_at").eq("outcome","unanswered").order("created_at",{ascending:false}).limit(100)
+ const [entriesResult]=await Promise.all([
+  db.from("ai_knowledge_entries").select("id,language,title,question_patterns,answer,source_urls,category,status,review_note,law_version,source_verified_at,updated_at").order("updated_at",{ascending:false}).limit(200)
  ]);
+ const reviewsResult=canApprove(auth.staff!.role)
+  ?await db.from("ai_question_reviews").select("id,question,language,confidence,outcome,created_at").eq("outcome","unanswered").order("created_at",{ascending:false}).limit(100)
+  :{data:[],error:null};
  if(entriesResult.error||reviewsResult.error)return NextResponse.json({error:"Could not load the AI knowledge workspace."},{status:500,headers:noStore});
  return NextResponse.json({entries:entriesResult.data||[],reviews:reviewsResult.data||[]},{headers:noStore});
 }
