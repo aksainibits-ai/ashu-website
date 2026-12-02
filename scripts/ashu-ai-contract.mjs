@@ -10,7 +10,9 @@ const required = [
   ["prompt-injection requests are not passed to the model", /classification==="prompt_injection"/],
   ["sensitive contact and identity data are rejected", /hasSensitiveDetails\(message\)/],
   ["AI provider remains optional", /if\(process\.env\.OPENAI_API_KEY\)/],
-  ["approved knowledge fallback remains available", /result\?\?=await fallback\(message,language\)/],
+  ["approved knowledge fallback remains available", /fallback\(message,language\)/],
+  ["unanswered-question review is screened before storage", /fallbackResult\.reviewRequired&&isSafeReviewQuestion\(message\)/],
+  ["unanswered questions are stored separately from chat transcripts", /ai_question_reviews/],
   ["origin validation remains enabled", /Invalid request origin/],
   ["rate limiting remains enabled", /enforceRateLimit\(request,"chatbot"/],
   ["answers are not cached", /"Cache-Control":"no-store"/],
@@ -21,5 +23,6 @@ for (const [label, pattern] of required) {
   assert.match(route, pattern, `Missing safety contract: ${label}`);
 }
 assert.match(widget, /maxLength=\{1400\}/, "Chat input limit must match API validation");
-assert.match(widget, /No chat history is saved/, "Visitor-facing privacy notice must remain present");
+assert.match(widget, /no chat history is saved/i, "Visitor-facing privacy notice must remain present");
+assert.match(widget, /Unanswered general questions may be saved for review/i, "Visitor-facing notice must disclose unanswered-question review");
 console.log(`Ashu AI safety contract passed: ${required.length + 2} checks.`);

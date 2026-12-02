@@ -3,6 +3,7 @@ name: Ashu Website evidence-based quality gate
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -37,8 +38,14 @@ jobs:
       - name: Verify Ashu AI safety contract
         run: npm run test:ai-contract
 
+      - name: Verify AI knowledge verification and review safeguards
+        run: npm run test:ai-knowledge-contract
+
       - name: Verify smart enquiry capture contract
         run: npm run test:contact-capture
+
+      - name: Verify PWA manifest, icons and offline cache contract
+        run: npm run test:pwa-contract
 
       - name: Build the production application
         run: npm run build
@@ -59,6 +66,9 @@ jobs:
 
       - name: Run Lighthouse CI (mobile)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json
+
+      - name: Run Lighthouse CI (desktop)
+        run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.desktop.json
 
       - name: Publish Lighthouse score summary in job logs
         run: node scripts/lighthouse-summary.mjs
