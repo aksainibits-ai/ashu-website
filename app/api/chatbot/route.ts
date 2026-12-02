@@ -114,9 +114,9 @@ function hasSensitiveDetails(message:string){
  return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(message)||/(?:\+?91[- ]?)?[6-9]\d{9}/.test(message)||/(?:^|\D)\d{12}(?:\D|$)/.test(compact)||/\b[A-Z]{5}\d{4}[A-Z]\b/i.test(message);
 }
 function isSafeReviewQuestion(message:string){
- return message.length<=240&&!/[0-9]/.test(message)&&!hasSensitiveDetails(message)&&
-  !/(?:^|\\s)(?:i|me|my|mine|we|our|us|myself)(?:\\s|$)/i.test(message)&&
-  !/(मेरा|मेरी|मेरे|मुझे|हम|हमारा|हमारी|हमारे)/.test(message);
+ const generalQuestion=/^(what|how|when|where|why|who|is|are|can|does|do|meaning|define|explain)(?:\\s|$)|^(क्या|कैसे|कब|कहाँ|क्यों|कौन|अर्थ|मतलब|समझाएं|प्रक्रिया)/i.test(message.trim());
+ const personalContext=/(^|\\s)(i|me|my|mine|we|our|us|myself|friend|brother|sister|wife|husband|father|mother|son|daughter|client|he|she|they)(\\s|$)/i.test(message)||/(मेरा|मेरी|मेरे|मुझे|हम|हमारा|हमारी|हमारे|मित्र|दोस्त|पत्नी|पति|पिता|माता|भाई|बहन|बेटा|बेटी)/.test(message);
+ return generalQuestion&&message.length<=240&&!/[0-9]/.test(message)&&!hasSensitiveDetails(message)&&!personalContext;
 }
 
 function classifyQuestion(message:string):"case_specific"|"prompt_injection"|"general" {

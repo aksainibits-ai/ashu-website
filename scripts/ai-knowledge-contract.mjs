@@ -13,7 +13,7 @@ assert.match(chatbot, /reviewRequired&&isSafeReviewQuestion\(message\)/);
 assert.match(chatbot, /ai_question_reviews/);
 assert.match(chatbot, /message\.length<=240/);
 assert.match(chatbot, /!\/[0-9]\//);
-assert.match(chatbot, /myself/);
+assert.match(chatbot, /generalQuestion/);\nassert.match(chatbot, /personalContext/);\nassert.match(chatbot, /\\\\s/);
 assert.match(adminRoute, /officialHosts/);
 assert.match(adminRoute, /source_review_confirmed!==true/);
 assert.match(adminRoute, /source_verified_at=now/);
