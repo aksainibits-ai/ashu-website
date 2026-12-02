@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
 const appManifest = readFileSync("app/manifest.tsx", "utf8");
 const rootLayout = readFileSync("app/layout.tsx", "utf8");
+const siteShell = readFileSync("components/Site.tsx", "utf8");
 const serviceWorker = readFileSync("public/sw.js", "utf8");
 const offlinePage = readFileSync("public/offline.html", "utf8");
 const desktopLighthouse = JSON.parse(readFileSync("lighthouserc.desktop.json", "utf8"));
@@ -23,6 +24,8 @@ for (const [path, expectedSize] of [["public/icon-192.png", 192], ["public/icon-
 assert.match(appManifest, /icon-192\.png/);
 assert.match(appManifest, /icon-512\.png/);
 assert.match(rootLayout, /apple-touch-icon\.png/);
+assert.ok(siteShell.includes("ashu-theme-v1"), "Theme preference must persist across visits");
+assert.ok(siteShell.includes("window.localStorage.setItem"), "Theme preference must be stored locally");
 assert.match(serviceWorker, /ashu-public-v4/);
 assert.match(serviceWorker, /\/offline\.html/);
 assert.match(serviceWorker, /url\.pathname\.startsWith\("\/api\/"\)/);
