@@ -6,8 +6,8 @@ const adminRoute = readFileSync("app/api/admin/ai-knowledge/route.ts", "utf8");
 const adminUi = readFileSync("components/AdminAiKnowledge.tsx", "utf8");
 const retention = readFileSync("app/api/cron/retention/route.ts", "utf8");
 const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
-const migration = readFileSync("supabase/migrations/20261202100000_ai_knowledge_verification_and_review_queue.sql", "utf8");
-const fkMigration = readFileSync("supabase/migrations/20261202110000_ai_knowledge_review_fk_indexes.sql", "utf8");
+const migration = readFileSync("supabase/migrations/20261202060903_ai_knowledge_verification_and_review_queue.sql", "utf8");
+const fkMigration = readFileSync("supabase/migrations/20261202060956_ai_knowledge_review_fk_indexes.sql", "utf8");
 
 assert.match(chatbot, /source_verified_at/);
 assert.match(chatbot, /reviewRequired&&isSafeReviewQuestion\(message\)/);
