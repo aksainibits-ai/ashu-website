@@ -12,7 +12,7 @@ assert.match(chatbot, /source_verified_at/);
 assert.match(chatbot, /reviewRequired&&isSafeReviewQuestion\(message\)/);
 assert.match(chatbot, /ai_question_reviews/);
 assert.match(chatbot, /message\.length<=240/);
-assert.match(chatbot, /!\/[0-9]\//);
+assert.ok(chatbot.includes("!/[0-9]/"), "Question review must reject numeric strings");
 assert.match(chatbot, /generalQuestion/);
 assert.match(chatbot, /personalContext/);
 assert.match(chatbot, /generalPrefixes/);
