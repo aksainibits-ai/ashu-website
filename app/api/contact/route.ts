@@ -17,15 +17,18 @@ export async function POST(request: Request) {
     if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "Invalid submission." }, 400);
     const input = body as Record<string, unknown>;
     if (typeof input.website === "string" && input.website.trim()) return reply({ ok: true });
-    const { name, phone, email, category, message, consent } = input;
+    const { name, phone, email, category, consent } = input;
     const validEmail = email === undefined || email === null || email === "" || (typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
     const validCategory = category === undefined || category === null || (typeof category === "string" && category.length <= 80);
-    if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100 || typeof phone !== "string" || !/^[+0-9() .-]{7,24}$/.test(phone.trim()) || typeof message !== "string" || message.trim().length < 10 || message.trim().length > 1500 || consent !== true || !validEmail || !validCategory) return reply({ error: "Please check the required fields and consent." }, 400);
+    if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100 || typeof phone !== "string" || !/^[+0-9() .-]{7,24}$/.test(phone.trim()) || consent !== true || !validEmail || !validCategory) return reply({ error: "Please check the required fields and consent." }, 400);
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
     const clientKey = createHash("sha256").update("contact:"+ip).digest("hex");
     const supabase = createAdminClient();
-    const { data, error } = await supabase.rpc("submit_enquiry", { p_name:name.trim(),p_phone:phone.trim(),p_email:typeof email==="string"?email.trim()||null:null,p_category:typeof category==="string"?category.trim()||null:null,p_message:message.trim(),p_consent:consent,p_client_key:clientKey });
+    const { data, error } = await supabase.rpc("submit_enquiry", { p_name:name.trim(),p_phone:phone.trim(),p_email:typeof email==="string"?email.trim()||null:null,p_category:typeof category==="string"?category.trim()||null:null,p_message:"General professional enquiry submitted through the website contact form. No case details were requested.",p_consent:consent,p_client_key:clientKey });
     if (error) { if (/request limit reached/i.test(error.message)) return reply({ error: "Please try again later." },429); return reply({ error:"Submissions are temporarily unavailable." },503); }
     return reply({ ok:true,enquiryId:data },201);
-  } catch { return reply({ error:"Submissions are temporarily unavailable." },503); }
+  } catch (error) {
+    console.error("[contact-submit] request failed", { name:error instanceof Error?error.name:"UnknownError", message:error instanceof Error?error.message:"Unknown error" });
+    return reply({ error:"Submissions are temporarily unavailable." },503);
+  }
 }
