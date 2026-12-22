@@ -169,3 +169,24 @@ body.light .smart-enquiry-channel.selected{color:#72552d;background:rgba(198,164
 body.light .smart-enquiry-close{color:#344052;background:rgba(30,41,59,.06)}
 body.light .smart-enquiry-close:hover{background:rgba(30,41,59,.12);color:#111827}
 body.light .smart-enquiry-cta-dismiss{background:#f8f2e8;color:#72552d;border-color:rgba(124,94,48,.35)}
+
+
+/* Compact controls for very narrow phones: prevent header and floating-action overlap. */
+.brand-title-compact{display:none}
+@media(max-width:360px){
+ .site-header-inner{gap:6px;min-height:72px}
+ .site-brand{min-width:0;gap:7px}
+ .brand-monogram{width:36px;height:36px;font-size:18px;flex:0 0 36px}
+ .brand-title{display:none}
+ .brand-title-compact{display:block;font-size:13px;white-space:nowrap}
+ .brand-copy small{font-size:7px;letter-spacing:.14em}
+ .site-actions{gap:3px;flex-shrink:0}
+ .language-switch{padding:4px 6px;font-size:10px;white-space:nowrap}
+ .theme-toggle,.mobile-menu-toggle{width:28px;height:28px;flex:0 0 28px}
+ .whatsapp-float{width:48px;height:48px;left:12px;bottom:12px;padding:0;justify-content:center}
+ .whatsapp-float span{display:none}
+ .ai-launcher{width:48px;height:48px;padding:0;justify-content:center;gap:0}
+ .ai-launcher>span:nth-child(2){display:none}
+ .ai-launcher-icon{width:32px;height:32px}
+ .ai-status-dot{position:absolute;top:4px;right:4px}
+}

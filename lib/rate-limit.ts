@@ -14,6 +14,12 @@ export async function enforceRateLimit(request: Request, scope: string, limit: n
   const { data, error } = await admin.rpc("consume_rate_limit", {
     p_key: key, p_limit: limit, p_window_seconds: windowSeconds,
   });
-  if (error) throw new Error("Rate limiting is unavailable; request rejected.");
+  if (error) {
+    console.error("[rate-limit] Supabase RPC failed", {
+      code: error.code ?? "unknown",
+      message: error.message ?? "Unknown Supabase RPC error",
+    });
+    throw new Error("Rate limiting is unavailable; request rejected.");
+  }
   return data === true;
 }

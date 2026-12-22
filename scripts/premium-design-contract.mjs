@@ -9,6 +9,7 @@ const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
 
 assert.match(site, /site-header sticky top-0/);
 assert.match(site, /site-header-inner/);
+assert.match(site, /brand-title-compact/);
 assert.match(site, /page-heading mb-10/);
 assert.match(site, /FirstVisitDisclaimer/);
 assert.match(site, /LegalChatbot/);
@@ -19,6 +20,9 @@ assert.match(home, /profile\.name/);
 assert.match(css, /Ashu Premium Legal design system/);
 assert.match(css, /@media\(max-width:900px\)/);
 assert.match(css, /@media\(max-width:640px\)/);
+assert.match(css, /@media\(max-width:360px\)/);
+assert.match(css, /\.whatsapp-float\{width:48px/);
+assert.match(css, /\.ai-launcher\{width:48px/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /body\.light \.panel:not\(\.hero-architecture-card\)/);
 assert.match(css, /body\.light \.prose p/);

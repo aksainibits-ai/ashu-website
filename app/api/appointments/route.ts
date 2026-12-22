@@ -27,5 +27,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: unavailable ? "That slot is no longer available. Please refresh and choose another." : "Appointment requests are temporarily unavailable." }, { status: limited ? 429 : unavailable ? 409 : 503, headers: noStore });
     }
     return NextResponse.json({ ok: true, appointmentId: data, message: "Your request is pending office confirmation." }, { status: 201, headers: noStore });
-  } catch { return NextResponse.json({ error: "Appointment requests are temporarily unavailable." }, { status: 503, headers: noStore }); }
+  } catch (error) {
+    console.error("[appointment-request] request failed", { name:error instanceof Error?error.name:"UnknownError", message:error instanceof Error?error.message:"Unknown error" });
+    return NextResponse.json({ error: "Appointment requests are temporarily unavailable." }, { status: 503, headers: noStore });
+  }
 }

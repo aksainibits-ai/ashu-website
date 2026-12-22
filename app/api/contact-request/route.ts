@@ -82,7 +82,8 @@ export async function POST(request: Request) {
 
     if (error || !data) return reply({ error: "Submissions are temporarily unavailable." }, 503);
     return reply({ ok: true, requestId: data.id }, 201);
-  } catch {
+  } catch (error) {
+    console.error("[contact-capture] request failed", { name:error instanceof Error?error.name:"UnknownError", message:error instanceof Error?error.message:"Unknown error" });
     return reply({ error: "Submissions are temporarily unavailable." }, 503);
   }
 }

@@ -173,5 +173,11 @@ export async function POST(request:Request){
    result=publicFallback;
   }
   return NextResponse.json(result,{headers:{"Cache-Control":"no-store"}});
- }catch{return NextResponse.json({error:"The assistant is temporarily unavailable."},{status:503});}
+ }catch(error){
+  console.error("[ashu-chatbot] request failed", {
+   name: error instanceof Error ? error.name : "UnknownError",
+   message: error instanceof Error ? error.message : "Unknown error",
+  });
+  return NextResponse.json({error:"The assistant is temporarily unavailable."},{status:503});
+ }
 }
