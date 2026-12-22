@@ -24,7 +24,7 @@ jobs:
         env:
           BASE_URL: https://ashu-website-two.vercel.app
         run: |
-          node <<'NODE'
+          node --input-type=module <<'NODE'
           const base = process.env.BASE_URL;
           const checks = [
             { path: "/en/", kind: "html" },
