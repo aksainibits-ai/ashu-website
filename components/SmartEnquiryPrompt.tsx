@@ -22,31 +22,19 @@ export default function SmartEnquiryPrompt({ enabled, lang }: { enabled: boolean
   useEffect(() => {
     if (!enabled) return;
     const dismissedKey = "ashu-enquiry-prompt-dismissed-at-v1";
-    const shownKey = "ashu-enquiry-prompt-shown-session-v1";
-    const maybeShow = () => {
+    const revealIfPermitted = () => {
       try {
         if (window.localStorage.getItem("ashu-website-disclaimer-accepted-v1") !== "yes") return;
         const dismissedAt = Number(window.localStorage.getItem(dismissedKey) || 0);
         if (dismissedAt && Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000) return;
-        if (window.sessionStorage.getItem(shownKey) === "yes") return;
-        window.sessionStorage.setItem(shownKey, "yes");
         setEligible(true);
       } catch {
-        // If browser storage is unavailable, do not interrupt the visitor.
+        // Do not interrupt visitors when browser storage is unavailable.
       }
     };
-    const onScroll = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable > 0 && window.scrollY / scrollable >= 0.55) maybeShow();
-    };
-    const timer = window.setTimeout(maybeShow, 24000);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("ashu-disclaimer-accepted", maybeShow);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("ashu-disclaimer-accepted", maybeShow);
-    };
+    revealIfPermitted();
+    window.addEventListener("ashu-disclaimer-accepted", revealIfPermitted);
+    return () => window.removeEventListener("ashu-disclaimer-accepted", revealIfPermitted);
   }, [enabled]);
 
   function dismissPrompt() {

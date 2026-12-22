@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     display_override: ["standalone", "minimal-ui"],
     orientation: "portrait-primary",
-    background_color: "#080d18",
-    theme_color: "#080d18",
+    background_color: "#090f1b",
+    theme_color: "#090f1b",
     prefer_related_applications: false,
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

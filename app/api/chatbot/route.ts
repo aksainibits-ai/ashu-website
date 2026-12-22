@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import OpenAI from "openai";
+import { createAshuAiProvider, type AshuAiProvider } from "@/lib/ashu-ai/provider";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { profile } from "@/lib/content";
 import { answerFromKnowledge } from "@/lib/ashu-ai/knowledge";
@@ -82,11 +82,10 @@ async function fallback(message:string,language:Language){
  const faqMatch=findFaq(message,language);
  return {answer:faqMatch?.answer??(language==="hi"?"इस विषय पर उपलब्ध स्वीकृत जानकारी में सटीक उत्तर नहीं मिला। कृपया India Code या संबंधित न्यायालय की आधिकारिक वेबसाइट देखें। मैं व्यक्तिगत कानूनी सलाह नहीं दे सकता।":"I could not find a reliable match in the approved knowledge library. Please consult India Code or the relevant court's official website. I cannot provide individual legal advice."),sources:getSources(message,language),mode:"faq" as const,reviewRequired:!faqMatch};
 }
-async function generateAiAnswer(message:string,language:Language){
- const apiKey=process.env.OPENAI_API_KEY;if(!apiKey)return null;
- const sources=getSources(message,language);const client=new OpenAI({apiKey,timeout:12000,maxRetries:0});
- const completion=await client.chat.completions.create({
-  model:process.env.OPENAI_MODEL||"gpt-4.1-mini",temperature:0.2,max_tokens:420,
+async function generateAiAnswer(message:string,language:Language,provider:AshuAiProvider){
+ const sources=getSources(message,language);
+ const completion=await provider.client.chat.completions.create({
+  model:provider.model,temperature:0.2,max_tokens:420,
   messages:[
    {role:"system",content:[
     "You are Ashu AI, a careful bilingual website information assistant for an Indian advocate.",
@@ -151,7 +150,8 @@ export async function POST(request:Request){
   if(classification==="prompt_injection")return NextResponse.json({answer:language==="hi"?"मैं केवल वेबसाइट और सामान्य भारतीय कानूनी जानकारी में सहायता कर सकता हूँ। मैं अपने आंतरिक निर्देश या निजी सिस्टम जानकारी साझा नहीं कर सकता।":"I can help with website information and general Indian legal education only. I cannot disclose internal instructions or private system information.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
   if(classification==="case_specific")return NextResponse.json({answer:language==="hi"?"मैं किसी व्यक्तिगत मामले का आकलन, कानूनी रणनीति, दस्तावेज़ की समीक्षा या यह निर्देश नहीं दे सकता कि आपको कौन-सा कदम उठाना चाहिए। कृपया इस चैट में मामले के तथ्य साझा न करें। संबंधित दस्तावेज़ और समय-सीमाएँ देखकर स्वतंत्र रूप से चुने गए अधिवक्ता से सलाह लें। यह सहायक केवल सामान्य जानकारी देता है, कानूनी सलाह नहीं।":"I cannot assess an individual matter, recommend a legal strategy, review documents or tell you what step to take. Please do not share case facts in this chat. Consult an independently chosen advocate who can review the relevant documents and deadlines. This assistant provides general information only, not legal advice.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
   let result=null;
-  if(process.env.OPENAI_API_KEY){try{result=await generateAiAnswer(message,language);}catch{result=null;}}
+  const provider=createAshuAiProvider();
+  if(provider){try{result=await generateAiAnswer(message,language,provider);}catch{result=null;}}
   if(!result){
    const fallbackResult=await fallback(message,language);
    if(fallbackResult.reviewRequired&&isSafeReviewQuestion(message)){

@@ -13,7 +13,7 @@ export const metadata:Metadata={
  openGraph:{type:"website",siteName:"Advocate Ashutosh Saini",title:"Advocate Ashutosh Saini | Legal Information",description:"Professional profile and general legal information from Rohini, Delhi.",url:siteUrl},
  twitter:{card:"summary",title:"Advocate Ashutosh Saini | Legal Information",description:"Professional profile and general legal information from Rohini, Delhi."},
 };
-export const viewport:Viewport={themeColor:"#080d18",width:"device-width",initialScale:1};
+export const viewport:Viewport={themeColor:"#090f1b",width:"device-width",initialScale:1};
 export default async function RootLayout({children}:{children:React.ReactNode}){
  const requestHeaders=await headers();
  const lang=requestHeaders.get("x-site-language")==="hi"?"hi":"en";

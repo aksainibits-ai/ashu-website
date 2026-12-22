@@ -1,4 +1,4 @@
-const CACHE = "ashu-public-v4";
+const CACHE = "ashu-public-v5";
 const CORE = ["/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/manifest.webmanifest", "/offline.html", "/en/", "/hi/"];
 
 self.addEventListener("install", event => {

@@ -46,21 +46,51 @@ export default async function Home({params}:{params:Promise<{lang:Lang}>}) {
  const wa="https://wa.me/"+profile.phone.replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(en?"Hello, I am writing for general professional information. Kindly guide me on the appropriate next step.":"नमस्ते, मैं सामान्य व्यावसायिक जानकारी के लिए संपर्क कर रहा/रही हूँ। कृपया उचित अगले कदम के बारे में मार्गदर्शन दें।");
  const mail="mailto:"+profile.email+"?subject="+encodeURIComponent(en?"General professional enquiry":"सामान्य व्यावसायिक पूछताछ");
  return <div className="overflow-hidden">
-  <section className="hero-shell relative"><div className="hero-orb hero-orb-one" aria-hidden="true"/><div className="hero-orb hero-orb-two" aria-hidden="true"/><div className="hero-grid absolute inset-0" aria-hidden="true"/>
-   <div className="container relative z-10 grid min-h-[660px] items-center gap-12 py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
-    <div className="hero-copy"><div className="eyebrow mb-6 inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse"/>{t.eyebrow}</div>
-     <h1 className="serif text-[clamp(3.2rem,7vw,6.4rem)] leading-[.98] tracking-[-.045em]">{t.lead}<br/><span className="gold italic">{t.accent}</span></h1>
-     <p className="muted mt-8 max-w-2xl text-lg leading-8">{t.intro}</p><div className="mt-9 flex flex-wrap gap-3"><Link className="btn group" href={"/"+lang+"/about"}>{t.primary}<ArrowUpRight size={17} className="ml-2"/></Link><Link className="btn btn-outline" href={"/"+lang+"/practice-areas"}>{t.secondary}<ArrowUpRight size={16} className="ml-2"/></Link></div>
-     <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs tracking-wide muted"><span className="inline-flex items-center gap-2"><Landmark size={15} className="gold"/>{profile.location}</span><span className="inline-flex items-center gap-2"><BookOpen size={15} className="gold"/>English & हिन्दी</span></div><p className="mt-7 max-w-xl border-l border-gold/40 pl-4 text-xs leading-6 muted">{t.note}</p>
-    </div>
-    <div className="hero-art-wrap relative mx-auto w-full max-w-[510px]"><div className="hero-art-glow" aria-hidden="true"/><div className="hero-art-card panel relative overflow-hidden p-7 md:p-9">
-     <div className="flex items-center justify-between"><span className="eyebrow">ASHU · LEGAL PROFILE</span><span className="rounded-full border border-gold/30 px-3 py-1 text-[10px] tracking-[.2em] gold">DELHI</span></div>
-     <div className="legal-emblem relative mx-auto my-9 grid h-64 w-64 place-items-center"><div className="emblem-ring emblem-ring-a"/><div className="emblem-ring emblem-ring-b"/>
-      <svg viewBox="0 0 240 240" role="img" aria-label={en?"Abstract scales of justice illustration":"न्याय के तराजू का प्रतीकात्मक चित्र"} className="relative z-10 h-52 w-52 overflow-visible"><defs><linearGradient id="goldLine" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f5dfaa"/><stop offset="1" stopColor="#9d7940"/></linearGradient></defs><g fill="none" stroke="url(#goldLine)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3"><path d="M120 35v145M78 58h84M120 35l-8 12h16zM93 180h54M103 193h34M120 58 80 120M120 58l40 62"/><path d="M55 120h50l-8 22H63zM135 120h50l-8 22h-34z"/><path d="M55 120c4 24 50 24 50 0M135 120c4 24 50 24 50 0"/><path d="M94 205h52"/></g><circle cx="120" cy="35" r="5" fill="#e6c98e"/></svg><span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[.32em] gold">JUSTICE · CLARITY · CARE</span>
+  <section className="hero-shell premium-hero relative">
+   <div className="hero-grid absolute inset-0" aria-hidden="true"/>
+   <div className="hero-architecture-glow" aria-hidden="true"/>
+   <div className="container premium-hero-inner relative z-10">
+    <div className="hero-copy">
+     <div className="eyebrow hero-kicker"><span className="hero-kicker-line"/>{t.eyebrow}</div>
+     <h1 className="premium-hero-title serif">{t.lead}<br/><span className="gold italic">{t.accent}</span></h1>
+     <p className="premium-hero-intro">{t.intro}</p>
+     <div className="hero-meta">
+      <span><Landmark size={15}/>{profile.location}</span>
+      <span><BookOpen size={15}/>{en?"English and Hindi":"अंग्रेज़ी और हिन्दी"}</span>
      </div>
-     <div className="border-t border-white/10 pt-5"><p className="serif text-2xl">{profile.name}</p><p className="mt-1 text-sm muted">{profile.title} · {profile.location}</p></div>
-     <div className="mt-6 grid grid-cols-3 gap-2">{t.principles.map((item,i)=><div className="rounded-xl border border-white/10 bg-white/[.025] p-3 text-center" key={item[0]}><span className="serif text-xl gold">0{i+1}</span><p className="mt-1 text-[11px] muted">{item[0]}</p></div>)}</div>
-    </div><div className="floating-note panel absolute -bottom-7 -left-3 hidden items-center gap-3 p-4 sm:flex"><span className="grid h-10 w-10 place-items-center rounded-full bg-gold/10 gold"><ShieldCheck size={20}/></span><span><strong className="block text-xs">{en?"Information with responsibility":"जिम्मेदारी के साथ जानकारी"}</strong><small className="muted">{en?"General information · Not legal advice":"सामान्य जानकारी · कानूनी सलाह नहीं"}</small></span></div></div>
+     <div className="hero-actions">
+      <Link className="btn" href={"/"+lang+"/about"}>{t.primary}<ArrowUpRight size={17} className="ml-2"/></Link>
+      <Link className="hero-secondary-link" href={"/"+lang+"/practice-areas"}>{t.secondary}<ArrowUpRight size={16}/></Link>
+     </div>
+     <p className="hero-note"><ShieldCheck size={15}/><span>{t.note}</span></p>
+    </div>
+    <div className="hero-architecture-wrap">
+     <div className="hero-architecture-card panel">
+      <div className="architecture-card-top"><span>ASHU · PROFESSIONAL PROFILE</span><span>DELHI / INDIA</span></div>
+      <div className="architecture-scene">
+       <svg viewBox="0 0 520 340" role="img" aria-label={en?"Architectural illustration of a classical courthouse facade":"शास्त्रीय न्यायालय भवन का वास्तुशिल्प चित्र"} className="court-facade">
+        <defs><linearGradient id="courtGold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f4dfb1"/><stop offset=".52" stopColor="#c8a66b"/><stop offset="1" stopColor="#82643a"/></linearGradient><linearGradient id="courtStone" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e6d4b0" stopOpacity=".22"/><stop offset="1" stopColor="#b18a53" stopOpacity=".04"/></linearGradient></defs>
+        <g fill="none" stroke="url(#courtGold)" strokeLinecap="round" strokeLinejoin="round">
+         <path d="M54 112 260 28 466 112Z" strokeWidth="2.2" fill="url(#courtStone)"/>
+         <path d="M76 119H444M92 132H428M68 273H452M52 290H468M34 309H486" strokeWidth="2"/>
+         <path d="M105 136V266M167 136V266M229 136V266M291 136V266M353 136V266M415 136V266" strokeWidth="5"/>
+         <path d="M94 132H116M156 132H178M218 132H240M280 132H302M342 132H364M404 132H426" strokeWidth="7"/>
+         <path d="M94 267H116M156 267H178M218 267H240M280 267H302M342 267H364M404 267H426" strokeWidth="7"/>
+         <path d="M244 266V190Q260 165 276 190V266M248 191Q260 177 272 191" strokeWidth="2"/>
+         <path d="M260 28V8M253 15H267M260 8 254 2M260 8 266 2" strokeWidth="1.5"/>
+         <path d="M84 116H436" strokeWidth="1" strokeDasharray="3 8" opacity=".6"/>
+        </g>
+        <g fill="#d9bd8c" opacity=".42"><circle cx="105" cy="146" r="2"/><circle cx="167" cy="146" r="2"/><circle cx="229" cy="146" r="2"/><circle cx="291" cy="146" r="2"/><circle cx="353" cy="146" r="2"/><circle cx="415" cy="146" r="2"/></g>
+       </svg>
+       <div className="architecture-floor-line"/>
+      </div>
+      <div className="architecture-card-caption">
+       <div><span className="eyebrow">{en?"Advocate · Delhi":"अधिवक्ता · दिल्ली"}</span><h2 className="serif">{profile.name}</h2><p>{profile.title} · {profile.location}</p></div>
+       <span className="architecture-seal" aria-hidden="true"><Scale size={23}/></span>
+      </div>
+     </div>
+     <div className="architecture-footnote"><span className="footnote-mark">A</span><span>{en?"Professional information, presented with care.":"व्यावसायिक जानकारी, सावधानी के साथ।"}</span></div>
+    </div>
    </div>
   </section>
   <section className="container relative z-10 -mt-1 grid gap-4 pb-8 md:grid-cols-3">{t.principles.map((item,i)=><div className="principle-card panel p-6" key={item[0]}><span className="eyebrow">0{i+1} / {en?"OUR APPROACH":"हमारा दृष्टिकोण"}</span><h2 className="serif mt-3 text-2xl">{item[0]}</h2><p className="muted mt-2 text-sm leading-6">{item[1]}</p></div>)}</section>

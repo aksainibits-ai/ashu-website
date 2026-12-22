@@ -15,7 +15,9 @@
     "test:ai-contract": "node scripts/ashu-ai-contract.mjs",
     "test:ai-knowledge-contract": "node scripts/ai-knowledge-contract.mjs",
     "test:contact-capture": "node scripts/contact-capture-contract.mjs",
-    "test:pwa-contract": "node scripts/pwa-contract.mjs"
+    "test:pwa-contract": "node scripts/pwa-contract.mjs",
+    "test:ai-provider-contract": "node scripts/ai-provider-contract.mjs",
+    "test:premium-design-contract": "node scripts/premium-design-contract.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
