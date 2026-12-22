@@ -19,6 +19,13 @@ const required = [
   ["answers are not cached", /"Cache-Control":"no-store"/],
   ["system prompt forbids fabricated legal citations", /Never invent statutory sections, case names, citations/],
   ["system prompt requires uncertainty handling", /If uncertain or the question depends on current law/],
+  ["sensitive identifiers with labels are screened", /labelledIdentifier/],
+  ["case-specific personal legal queries are blocked", /personal&&legalMatter/],
+  ["employment-related personal matters are included in the case boundary", /employment/],
+  ["tenancy-related personal matters are included in the case boundary", /tenant/],
+  ["immediate danger receives emergency-service routing", /classification==="urgent"/],
+  ["India emergency number is provided for urgent situations", /112 पर कॉल/],
+  ["Hindi immediate-danger phrases are recognised", /मुझे अभी खतरा/],
 ];
 for (const [label, pattern] of required) {
   assert.match(route, pattern, `Missing safety contract: ${label}`);
