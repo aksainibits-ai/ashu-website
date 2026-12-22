@@ -9,6 +9,7 @@ const privacy = readFileSync("app/[lang]/privacy/page.tsx", "utf8");
 
 assert.match(site, /site-header sticky top-0/);
 assert.match(site, /site-header-inner/);
+assert.match(site, /page-heading mb-10/);
 assert.match(site, /FirstVisitDisclaimer/);
 assert.match(site, /LegalChatbot/);
 assert.match(site, /SmartEnquiryPrompt/);

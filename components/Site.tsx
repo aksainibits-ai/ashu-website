@@ -95,4 +95,4 @@ export function Footer({lang}:{lang:Lang}) {
  </footer>;
 }
 export function Shell({lang,children,chatbotEnabled=false,contactCaptureEnabled=false}:{lang:Lang,children:React.ReactNode,chatbotEnabled?:boolean,contactCaptureEnabled?:boolean}){return <><a className="skip" href="#main">Skip to content</a><Header lang={lang}/><main id="main">{children}</main><Footer lang={lang}/><WhatsAppFloat/><LegalChatbot lang={lang} enabled={chatbotEnabled}/><SmartEnquiryPrompt lang={lang} enabled={contactCaptureEnabled}/><FirstVisitDisclaimer lang={lang}/></>}
-export function PageTitle({eyebrow,title,desc}:{eyebrow:string,title:string,desc?:string}){return <div className="mb-10"><div className="eyebrow mb-3">{eyebrow}</div><h1 className="serif text-4xl md:text-5xl mb-4">{title}</h1>{desc&&<p className="muted max-w-3xl leading-7">{desc}</p>}</div>}
+export function PageTitle({eyebrow,title,desc}:{eyebrow:string,title:string,desc?:string}){return <div className="page-heading mb-10"><div className="eyebrow mb-3">{eyebrow}</div><h1 className="serif text-4xl md:text-5xl mb-4">{title}</h1>{desc&&<p className="muted max-w-3xl leading-7">{desc}</p>}</div>}
