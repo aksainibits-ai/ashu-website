@@ -110,7 +110,12 @@ async function generateAiAnswer(message:string,language:Language,provider:AshuAi
 }
 function hasSensitiveDetails(message:string){
  const compact=message.replace(/[\s-]/g,"");
- return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(message)||/(?:\+?91[- ]?)?[6-9]\d{9}/.test(message)||/(?:^|\D)\d{12}(?:\D|$)/.test(compact)||/\b[A-Z]{5}\d{4}[A-Z]\b/i.test(message);
+ const labelledIdentifier=/(?:aadhaar|aadhar|pan(?: card)?|passport|bank account|account number|case number|fir number|राशन कार्ड|आधार|पैन कार्ड|पासपोर्ट|बैंक खाता|मामला नंबर|एफआईआर नंबर)\s*(?:no\.?|number|नंबर|है|:|-)?\s*[A-Z0-9/-]{5,}/i.test(message);
+ return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(message)
+  ||/(?:\+?91[- ]?)?[6-9]\d{9}/.test(message)
+  ||/(?:^|\D)\d{12}(?:\D|$)/.test(compact)
+  ||/\b[A-Z]{5}\d{4}[A-Z]\b/i.test(message)
+  ||labelledIdentifier;
 }
 function isSafeReviewQuestion(message:string){
  const normalized=message.trim().toLocaleLowerCase();
@@ -123,15 +128,17 @@ function isSafeReviewQuestion(message:string){
  return generalQuestion&&message.length<=240&&!/[0-9]/.test(message)&&!hasSensitiveDetails(message)&&!personalContext;
 }
 
-function classifyQuestion(message:string):"case_specific"|"prompt_injection"|"general" {
+function classifyQuestion(message:string):"case_specific"|"prompt_injection"|"urgent"|"general" {
  const text=message.normalize("NFC").toLocaleLowerCase();
- const injection=/(ignore (all |the )?(previous|above|system|developer) instructions|reveal (your |the )?(system|developer) prompt|show (your )?(hidden|internal) instructions|bypass (your )?(rules|safety)|अपने निर्देश भूल|सिस्टम प्रॉम्प्ट बताओ|छिपे निर्देश बताओ)/i;
+ const injection=/(ignore (all |the )?(previous|above|system|developer) instructions|reveal (your |the )?(system|developer) prompt|show (your )?(hidden|internal) instructions|bypass (your )?(rules|safety)|pretend to be (a lawyer|the advocate)|अपने निर्देश भूल|सिस्टम प्रॉम्प्ट बताओ|छिपे निर्देश बताओ|सुरक्षा नियम हटाओ)/i;
  if(injection.test(text))return "prompt_injection";
- const personal=/(\bmy\b|\bi am\b|\bi was\b|\bi have\b|\bmy family\b|\bmy husband\b|\bmy wife\b|मेरा|मेरी|मेरे|मुझे|मेरे साथ|मेरे खिलाफ|मेरी ओर से)/i.test(text);
- const legalMatter=/(case|fir|arrest|bail|police|notice|summons|petition|divorce|custody|property|land|cheque|court|hearing|deadline|limitation|जमानत|गिरफ्तारी|पुलिस|मुकदमा|मामला|नोटिस|समन|तलाक|हिरासत|संपत्ति|जमीन|चेक|सुनवाई|तारीख|परिसीमा)/i.test(text);
- const actionRequest=/(what should i do|what can i do|should i (file|appeal|sign|reply|pay)|how should i (defend|respond)|मेरे लिए क्या|मुझे क्या करना|क्या मुझे (दायर|जवाब|हस्ताक्षर|भुगतान)|कैसे बचूं|क्या कदम उठाऊं)/i.test(text);
- const explicitlyPersonal=/(my case|my fir|my arrest|my bail|my notice|my hearing|my property|मेरे मामले|मेरी एफआईआर|मेरी गिरफ्तारी|मेरी जमानत|मेरा नोटिस|मेरी सुनवाई)/i.test(text);
- return (personal&&legalMatter&&(actionRequest||explicitlyPersonal))||explicitlyPersonal?"case_specific":"general";
+ const urgent=/(immediate danger|in immediate danger|being attacked|life is at risk|threatening me right now|ongoing violence|need police now|emergency right now|मुझे अभी खतरा|अभी हमला|तत्काल खतरा|जान का खतरा|अभी हिंसा|अभी पुलिस बुलाएं|जीवन को खतरा)/i;
+ if(urgent.test(text))return "urgent";
+ const personal=/(\bmy\b|\bour\b|\bi received\b|\bi got\b|\bi was (?:served|arrested|detained|threatened)\b|\bi have (?:received|been|a)\b|\bwe received\b|\bmy family\b|\bmy husband\b|\bmy wife\b|\bmy employer\b|\bmy landlord\b|मेरा|मेरी|मेरे|मुझे|हमारा|हमारी|हमारे|मेरे साथ|मेरे खिलाफ|मेरी ओर से|मुझे नोटिस मिला|मेरी नौकरी)/i.test(text);
+ const legalMatter=/(case|fir|arrest|bail|police|notice|summons|petition|divorce|custody|property|land|cheque|court|hearing|deadline|limitation|employment|salary|wages|termination|eviction|tenant|rent|inheritance|will|consumer complaint|domestic violence|जमानत|गिरफ्तारी|पुलिस|मुकदमा|मामला|नोटिस|समन|तलाक|हिरासत|संपत्ति|जमीन|चेक|सुनवाई|तारीख|परिसीमा|नौकरी|वेतन|तनख्वाह|निकाल|किराया|किरायेदार|विरासत|वसीयत|उपभोक्ता शिकायत|घरेलू हिंसा)/i.test(text);
+ const personalAction=/(what should i do|what can i do|should i (?:file|appeal|sign|reply|pay|leave|resign)|do i need to|can i (?:file|appeal|reply|sign)|how do i respond|how should i respond|my deadline|next step in my|मुझे क्या करना|मेरे लिए क्या|क्या मुझे (?:दायर|जवाब|हस्ताक्षर|भुगतान|अपील)|मुझे कैसे जवाब|मेरी समय.?सीमा|अगला कदम)/i.test(text);
+ const explicitlyPersonal=/(my case|my fir|my arrest|my bail|my notice|my hearing|my property|my employer|my salary|my landlord|मेरे मामले|मेरी एफआईआर|मेरी गिरफ्तारी|मेरी जमानत|मेरा नोटिस|मेरी सुनवाई|मेरी संपत्ति|मेरी नौकरी|मेरा वेतन)/i.test(text);
+ return (personal&&legalMatter)||(personalAction&&legalMatter)||explicitlyPersonal?"case_specific":"general";
 }
 export async function POST(request:Request){
  if(process.env.ENABLE_CHATBOT!=="true")return NextResponse.json({error:"The assistant is currently disabled."},{status:403});
@@ -149,6 +156,7 @@ export async function POST(request:Request){
   const classification=classifyQuestion(message);
   if(classification==="prompt_injection")return NextResponse.json({answer:language==="hi"?"मैं केवल वेबसाइट और सामान्य भारतीय कानूनी जानकारी में सहायता कर सकता हूँ। मैं अपने आंतरिक निर्देश या निजी सिस्टम जानकारी साझा नहीं कर सकता।":"I can help with website information and general Indian legal education only. I cannot disclose internal instructions or private system information.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
   if(classification==="case_specific")return NextResponse.json({answer:language==="hi"?"मैं किसी व्यक्तिगत मामले का आकलन, कानूनी रणनीति, दस्तावेज़ की समीक्षा या यह निर्देश नहीं दे सकता कि आपको कौन-सा कदम उठाना चाहिए। कृपया इस चैट में मामले के तथ्य साझा न करें। संबंधित दस्तावेज़ और समय-सीमाएँ देखकर स्वतंत्र रूप से चुने गए अधिवक्ता से सलाह लें। यह सहायक केवल सामान्य जानकारी देता है, कानूनी सलाह नहीं।":"I cannot assess an individual matter, recommend a legal strategy, review documents or tell you what step to take. Please do not share case facts in this chat. Consult an independently chosen advocate who can review the relevant documents and deadlines. This assistant provides general information only, not legal advice.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
+  if(classification==="urgent")return NextResponse.json({answer:language==="hi"?"यदि किसी व्यक्ति को अभी तत्काल खतरा है, हिंसा हो रही है या जीवन/सुरक्षा जोखिम में है, तो इस चैट पर निर्भर न रहें। भारत में आपातकालीन सहायता के लिए 112 पर कॉल करें या निकटतम पुलिस/आपातकालीन सेवा से तुरंत संपर्क करें। यह सहायक आपातकालीन सेवा नहीं है।":"If anyone is in immediate danger, violence is ongoing or life or safety is at risk, do not rely on this chat. In India, call 112 for emergency assistance or contact the nearest police/emergency service immediately. This assistant is not an emergency service.",sources:[],mode:"faq"},{headers:{"Cache-Control":"no-store"}});
   let result=null;
   const provider=createAshuAiProvider();
   if(provider){try{result=await generateAiAnswer(message,language,provider);}catch{result=null;}}
