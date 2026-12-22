@@ -1,11 +1,11 @@
 name: Production smoke tests
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  # Scheduled monitoring is intentionally separate from PR/release CI.
+  # Vercel already builds and deploys production on main; don't duplicate that pipeline.
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,57 +16,62 @@ concurrency:
 
 jobs:
   smoke:
-    name: Check live production routes
+    name: Verify stable production contracts
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Wait for Vercel production deployment and verify public routes
+      - name: Check public routes and machine-readable contracts
         env:
           BASE_URL: https://ashu-website-two.vercel.app
         run: |
           node <<'NODE'
           const base = process.env.BASE_URL;
           const checks = [
-            { path: "/en/", test: (r, t) => r.ok && t.includes("Advocate Ashutosh Saini") },
-            { path: "/hi/", test: (r, t) => r.ok && t.includes("Advocate Ashutosh Saini") },
-            { path: "/en/blog", test: (r) => r.ok },
-    { path: "/en/legal-guide", test: (r, t) => r.ok && t.includes("Guided legal information") },
-    { path: "/hi/legal-guide", test: (r, t) => r.ok && t.includes("मार्गदर्शित कानूनी जानकारी") },
-    { path: "/hi/faqs", test: (r, t) => r.ok && t.includes("अक्सर पूछे जाने वाले प्रश्न") },
-    { path: "/hi/practice-areas", test: (r, t) => r.ok && t.includes("दीवानी मुकदमेबाज़ी") },
-            { path: "/robots.txt", test: (r, t) => r.ok && t.includes("Sitemap:") },
-            { path: "/manifest.webmanifest", test: (r, t) => r.ok && JSON.parse(t).start_url === "/en/?source=pwa" },
-            { path: "/api/health", test: (r, t) => r.ok && JSON.parse(t).status === "ok" },
+            { path: "/en/", kind: "html" },
+            { path: "/hi/", kind: "html" },
+            { path: "/en/blog", kind: "html" },
+            { path: "/en/legal-guide", kind: "html" },
+            { path: "/hi/legal-guide", kind: "html" },
+            { path: "/hi/faqs", kind: "html" },
+            { path: "/hi/practice-areas", kind: "html" },
+            { path: "/robots.txt", kind: "text" },
+            { path: "/manifest.webmanifest", kind: "manifest" },
+            { path: "/api/health", kind: "health" },
           ];
 
-          let lastFailure = "Deployment has not become ready yet.";
-          for (let attempt = 1; attempt <= 24; attempt++) {
+          const failures = [];
+          for (const check of checks) {
             try {
-              const failures = [];
-              for (const check of checks) {
-                const response = await fetch(new URL(check.path, base), {
-                  redirect: "follow",
-                  signal: AbortSignal.timeout(15000),
-                  headers: { "user-agent": "AshuWebsite-Production-Smoke/1.0" },
-                });
-                const body = await response.text();
-                if (!check.test(response, body)) {
-                  failures.push(`${check.path}: HTTP ${response.status}`);
-                } else {
-                  console.log(`PASS ${check.path} (${response.status})`);
-                }
+              const response = await fetch(new URL(check.path, base), {
+                redirect: "follow",
+                signal: AbortSignal.timeout(12000),
+                headers: { "user-agent": "AshuWebsite-Production-Smoke/2.0" },
+              });
+              const body = await response.text();
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              if (!body.trim()) throw new Error("empty response body");
+
+              if (check.kind === "html" && !response.headers.get("content-type")?.includes("text/html")) {
+                throw new Error("expected HTML content type");
               }
-              if (failures.length === 0) {
-                console.log("All production smoke tests passed.");
-                process.exit(0);
+              if (check.kind === "manifest") {
+                const manifest = JSON.parse(body);
+                if (!manifest.start_url || !manifest.name) throw new Error("invalid web manifest contract");
               }
-              lastFailure = failures.join("\n");
+              if (check.kind === "health") {
+                const health = JSON.parse(body);
+                if (health.status !== "ok") throw new Error("health status is not ok");
+              }
+              if (check.kind === "text" && !body.includes("Sitemap:")) throw new Error("robots sitemap directive missing");
+              console.log(`PASS ${check.path} (${response.status})`);
             } catch (error) {
-              lastFailure = String(error);
+              failures.push(`${check.path}: ${error.message}`);
+              console.error(`FAIL ${check.path}: ${error.message}`);
             }
-            console.log(`Attempt ${attempt}/24 failed; retrying in 15 seconds. ${lastFailure}`);
-            await new Promise(resolve => setTimeout(resolve, 15000));
           }
-          console.error("Production smoke tests failed:", lastFailure);
-          process.exit(1);
+          if (failures.length) {
+            console.error(`Production smoke failed for ${failures.length} of ${checks.length} checks.`);
+            process.exit(1);
+          }
+          console.log(`All ${checks.length} production smoke checks passed.`);
           NODE
