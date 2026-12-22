@@ -26,7 +26,7 @@ assert.match(appManifest, /icon-512\.png/);
 assert.match(rootLayout, /apple-touch-icon\.png/);
 assert.ok(siteShell.includes("ashu-theme-v1"), "Theme preference must persist across visits");
 assert.ok(siteShell.includes("window.localStorage.setItem"), "Theme preference must be stored locally");
-assert.match(serviceWorker, /ashu-public-v4/);
+assert.match(serviceWorker, /ashu-public-v5/);
 assert.match(serviceWorker, /\/offline\.html/);
 assert.match(serviceWorker, /url\.pathname\.startsWith\("\/api\/"\)/);
 assert.match(serviceWorker, /url\.pathname\.includes\("\/admin"\)/);
