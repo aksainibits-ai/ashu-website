@@ -26,7 +26,8 @@ The appointment page displays office-published slots. Requests are 30 minutes, i
 ## Ashu AI
 
 - Bilingual assistant with a curated legal knowledge base; no API key is required for the fallback.
-- Optional server-side OpenAI responses when configured by the site operator.
+- Optional server-side generative responses through a provider adapter supporting OpenAI and OpenAI-compatible chat-completions endpoints. The adapter is inactive without credentials; the curated FAQ and approved-knowledge fallback remains available.
+- Configure `ASHU_AI_PROVIDER`, `ASHU_AI_BASE_URL`, `ASHU_AI_API_KEY` and `ASHU_AI_MODEL` as server-only environment variables when a provider is selected. Legacy `OPENAI_API_KEY` and `OPENAI_MODEL` remain supported.
 - Official legal-resource links and clear general-information-only boundaries.
 - Chat transcripts are not stored by the website. Visitors can clear the current in-memory conversation.
 - Visitors are warned not to submit case facts, personal identifiers, documents or confidential information.

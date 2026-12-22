@@ -49,7 +49,50 @@ function WhatsAppFloat(){
  </a>
 }
 
-export function Header({lang}:{lang:Lang}){const t=copy[lang];const [open,setOpen]=useState(false);const [light,setLight]=useState(false);const [themeLoaded,setThemeLoaded]=useState(false);useEffect(()=>{try{setLight(window.localStorage.getItem("ashu-theme-v1")==="light");}catch{}finally{setThemeLoaded(true);}},[]);useEffect(()=>{document.body.classList.toggle("light",light);if(themeLoaded){try{window.localStorage.setItem("ashu-theme-v1",light?"light":"dark");}catch{}}},[light,themeLoaded]);return <header className="border-b border-white/10"><div className="container flex min-h-20 items-center justify-between gap-4"><Link href={`/${lang}`} className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full border border-gold text-xl serif gold">A</span><span><strong className="serif block">{t.brand}</strong><small className="muted">{t.tag}</small></span></Link><nav className="hidden lg:flex items-center gap-5 text-sm">{navKeys.slice(0,8).map(k=><Link key={k} className="hover:text-gold" href={`/${lang}/${paths[k]}`}>{t[k]}</Link>)}</nav><div className="flex items-center gap-2"><Link className="text-sm gold" href={`/${lang==="en"?"hi":"en"}`}>{lang==="en"?"हिन्दी":"English"}</Link><button aria-label="Toggle colour theme" className="p-2" onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button><button aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" className="lg:hidden p-2" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></div>{open&&<nav id="mobile-navigation" aria-label={lang==="en"?"Mobile navigation":"मोबाइल नेविगेशन"} className="container grid grid-cols-2 gap-3 pb-5 lg:hidden">{navKeys.map(k=><Link onClick={()=>setOpen(false)} key={k} href={`/${lang}/${paths[k]}`} className="py-1">{t[k]}</Link>)}</nav>}</header>}
-export function Footer({lang}:{lang:Lang}){const t=copy[lang];return <footer className="border-t border-white/10 py-9"><div className="container flex flex-col gap-3 md:flex-row md:items-center md:justify-between"><div><div className="serif text-lg">{t.brand}</div><p className="muted text-sm max-w-2xl">{t.footer}</p></div><div className="flex gap-4 text-sm"><Link href={`/${lang}/disclaimer`}>{t.disclaimer}</Link><Link href={`/${lang}/privacy`}>{t.privacy}</Link></div></div></footer>}
+export function Header({lang}:{lang:Lang}) {
+ const t=copy[lang];
+ const [open,setOpen]=useState(false);
+ const [light,setLight]=useState(false);
+ const [themeLoaded,setThemeLoaded]=useState(false);
+ useEffect(()=>{try{setLight(window.localStorage.getItem("ashu-theme-v1")==="light");}catch{}finally{setThemeLoaded(true);}},[]);
+ useEffect(()=>{document.body.classList.toggle("light",light);if(themeLoaded){try{window.localStorage.setItem("ashu-theme-v1",light?"light":"dark");}catch{}}},[light,themeLoaded]);
+ const desktopNav=["about","practice","courts","guide","blog"] as const;
+ return <header className="site-header sticky top-0 z-50 border-b">
+  <div className="container site-header-inner">
+   <Link href={`/${lang}/`} className="site-brand" aria-label={t.brand+" — home"}>
+    <span className="brand-monogram" aria-hidden="true">A</span>
+    <span className="brand-copy"><strong className="serif">{t.brand}</strong><small>ADVOCATE · DELHI</small></span>
+   </Link>
+   <nav className="site-nav hidden lg:flex" aria-label={lang==="en"?"Primary navigation":"मुख्य नेविगेशन"}>
+    <Link className="site-nav-link" href={`/${lang}/`}>{t.home}</Link>
+    {desktopNav.map(key=><Link key={key} className="site-nav-link" href={`/${lang}/${paths[key]}`}>{t[key]}</Link>)}
+   </nav>
+   <div className="site-actions">
+    <Link className="nav-appointment hidden sm:inline-flex" href={`/${lang}/appointments`}>{t.appointments}</Link>
+    <Link className="language-switch" href={`/${lang==="en"?"hi":"en"}`} aria-label={lang==="en"?"Switch to Hindi":"Switch to English"}>{lang==="en"?"हिन्दी":"English"}</Link>
+    <button aria-label={light?"Switch to dark theme":"Switch to light theme"} aria-pressed={light} className="theme-toggle" onClick={()=>setLight(!light)}>{light?<Moon size={18}/>:<Sun size={18}/>}</button>
+    <button aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" className="mobile-menu-toggle lg:hidden" onClick={()=>setOpen(!open)}>{open?<X size={21}/>:<Menu size={21}/>}</button>
+   </div>
+  </div>
+  {open&&<nav id="mobile-navigation" aria-label={lang==="en"?"Mobile navigation":"मोबाइल नेविगेशन"} className="mobile-navigation container lg:hidden">
+   {navKeys.map(key=><Link onClick={()=>setOpen(false)} key={key} href={key==="home"?`/${lang}/`:`/${lang}/${paths[key]}`} className="mobile-nav-link">{t[key]}</Link>)}
+  </nav>}
+ </header>;
+}
+export function Footer({lang}:{lang:Lang}) {
+ const t=copy[lang];
+ const footerLinks=["about","practice","courts","blog","contact","appointments"] as const;
+ return <footer className="site-footer">
+  <div className="container site-footer-grid">
+   <div className="site-footer-brand">
+    <div className="footer-brand-lockup"><span className="brand-monogram" aria-hidden="true">A</span><span><strong className="serif">{t.brand}</strong><small>ADVOCATE · DELHI</small></span></div>
+    <p>{t.footer}</p>
+   </div>
+   <div className="site-footer-column"><span className="footer-column-label">{lang==="en"?"Explore":"जानकारी"}</span><nav className="footer-link-grid">{footerLinks.map(key=><Link key={key} href={`/${lang}/${paths[key]}`}>{t[key]}</Link>)}</nav></div>
+   <div className="site-footer-column"><span className="footer-column-label">{lang==="en"?"Important information":"महत्वपूर्ण जानकारी"}</span><nav className="footer-link-grid"><Link href={`/${lang}/disclaimer`}>{t.disclaimer}</Link><Link href={`/${lang}/privacy`}>{t.privacy}</Link><Link href={`/${lang}/faqs`}>{t.faqs}</Link><Link href={`/${lang}/legal-guide`}>{t.guide}</Link></nav></div>
+  </div>
+  <div className="container site-footer-bottom"><span>© Advocate Ashutosh Saini</span><span>{lang==="en"?"General information · Not legal advice":"सामान्य जानकारी · कानूनी सलाह नहीं"}</span></div>
+ </footer>;
+}
 export function Shell({lang,children,chatbotEnabled=false,contactCaptureEnabled=false}:{lang:Lang,children:React.ReactNode,chatbotEnabled?:boolean,contactCaptureEnabled?:boolean}){return <><a className="skip" href="#main">Skip to content</a><Header lang={lang}/><main id="main">{children}</main><Footer lang={lang}/><WhatsAppFloat/><LegalChatbot lang={lang} enabled={chatbotEnabled}/><SmartEnquiryPrompt lang={lang} enabled={contactCaptureEnabled}/><FirstVisitDisclaimer lang={lang}/></>}
 export function PageTitle({eyebrow,title,desc}:{eyebrow:string,title:string,desc?:string}){return <div className="mb-10"><div className="eyebrow mb-3">{eyebrow}</div><h1 className="serif text-4xl md:text-5xl mb-4">{title}</h1>{desc&&<p className="muted max-w-3xl leading-7">{desc}</p>}</div>}
