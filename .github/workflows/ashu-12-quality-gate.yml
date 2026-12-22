@@ -34,6 +34,10 @@ jobs:
         run: npm run test:ai-contract
       - name: Verify AI knowledge safeguards
         run: npm run test:ai-knowledge-contract
+      - name: Verify AI provider adapter contract
+        run: npm run test:ai-provider-contract
+      - name: Verify premium design contract
+        run: npm run test:premium-design-contract
       - name: Verify enquiry capture contract
         run: npm run test:contact-capture
       - name: Verify PWA contract
