@@ -4,7 +4,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,31 +22,27 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Type-check the complete application
         run: npm run typecheck
-
       - name: Verify Ashu AI safety contract
         run: npm run test:ai-contract
-
-      - name: Verify AI knowledge verification and review safeguards
+      - name: Verify AI knowledge safeguards
         run: npm run test:ai-knowledge-contract
-
-      - name: Verify smart enquiry capture contract
+      - name: Verify AI provider adapter contract
+        run: npm run test:ai-provider-contract
+      - name: Verify premium design contract
+        run: npm run test:premium-design-contract
+      - name: Verify enquiry capture contract
         run: npm run test:contact-capture
-
-      - name: Verify PWA manifest, icons and offline cache contract
+      - name: Verify PWA contract
         run: npm run test:pwa-contract
-
-      - name: Build the production application
+      - name: Build production application
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://ashu-website-two.vercel.app
@@ -58,18 +53,24 @@ jobs:
           ENABLE_CONTACT_SUBMISSIONS: "false"
           ENABLE_CONTACT_CAPTURE: "false"
           ENABLE_CHATBOT: "false"
-
       - name: Verify routes, metadata, sitemap, robots and security headers
         run: npm run test:seo
         env:
           BASE_URL: http://127.0.0.1:3000
-
       - name: Run Lighthouse CI (mobile)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json
-
       - name: Run Lighthouse CI (desktop)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.desktop.json
-
-      - name: Publish Lighthouse score summary in job logs
+      - name: Preserve Lighthouse reports for diagnosis
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.2
+        with:
+          name: ashu-lighthouse-reports
+          path: |
+            .lighthouseci/
+            .lighthouseci-desktop/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Publish Lighthouse score summary
+        if: success()
         run: node scripts/lighthouse-summary.mjs
-
